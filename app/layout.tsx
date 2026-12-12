@@ -3,10 +3,12 @@ import Script from "next/script";
 import { spaceGrotesk, inter, jetbrainsMono } from "@/lib/fonts";
 import { themeInitScript } from "@/components/theme-toggle";
 import { Footer } from "@/components/footer";
+import { getSiteUrl } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Purpleprint",
     template: "%s — Purpleprint",
