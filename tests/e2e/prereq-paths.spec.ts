@@ -38,8 +38,9 @@ test.describe("prerequisite paths", () => {
     // An unrelated node in the same discipline should be dimmed (not
     // connected to the hovered course).
     const unrelated = page.getByRole("link", { name: /MSE 2201A\/B/ });
-    const opacity = await unrelated.evaluate((el) => getComputedStyle(el).opacity);
-    expect(Number(opacity)).toBeLessThan(1);
+    // Dimming is a CSS opacity transition, so reading the computed value
+    // once can catch it mid-fade; toHaveCSS retries until it settles.
+    await expect(unrelated).not.toHaveCSS("opacity", "1");
   });
 
   test("a course node links to its real course page", async ({ page }) => {

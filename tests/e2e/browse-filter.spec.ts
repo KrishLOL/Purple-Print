@@ -32,7 +32,14 @@ test.describe("browse filtering", () => {
   test("sorting by a rating column keeps low-sample courses pinned to the bottom", async ({ page }) => {
     await page.goto("/browse?sort=useful&dir=desc");
 
-    const rows = page.locator('[role="table"] [role="row"]');
+    // The table is virtualized: only rows near the scroll position are in
+    // the DOM, so the last rendered row is not the last course until the
+    // list is scrolled to the bottom.
+    const table = page.getByRole("table", { name: /course results/i });
+    await expect(table.getByRole("row").nth(1)).toBeVisible();
+    await table.locator("xpath=..").evaluate((el) => el.scrollTo(0, el.scrollHeight));
+
+    const rows = table.getByRole("row");
     const lastRow = rows.last();
     await expect(lastRow.locator("text=—").first()).toBeVisible();
   });
