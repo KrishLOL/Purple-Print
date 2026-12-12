@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { isRateLimited } from "./rate-limit";
 import { prisma } from "./db";
 
@@ -40,9 +40,21 @@ describe("isRateLimited", () => {
 
   it("a new window resets the count", async () => {
     const shortKey = `${key}:short-window`;
-    expect(await isRateLimited(shortKey, 1, 200)).toBe(false);
-    expect(await isRateLimited(shortKey, 1, 200)).toBe(true);
-    await new Promise((r) => setTimeout(r, 250));
-    expect(await isRateLimited(shortKey, 1, 200)).toBe(false);
+    const windowMs = 60_000;
+    // Windows are aligned to the clock, so with real time the first two
+    // calls can straddle a boundary on a slow machine and the second one
+    // lands in a fresh window. Control the clock instead (Date only, so the
+    // database driver's own timers are untouched).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const windowStart = Math.ceil(Date.now() / windowMs) * windowMs;
+      vi.setSystemTime(windowStart + 1_000);
+      expect(await isRateLimited(shortKey, 1, windowMs)).toBe(false);
+      expect(await isRateLimited(shortKey, 1, windowMs)).toBe(true);
+      vi.setSystemTime(windowStart + windowMs + 1_000);
+      expect(await isRateLimited(shortKey, 1, windowMs)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
