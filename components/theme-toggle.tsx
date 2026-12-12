@@ -32,7 +32,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="font-num flex items-center gap-2 border border-border px-3 py-1.5 text-xs uppercase tracking-wider text-text-muted transition-colors hover:border-accent hover:text-text"
+      className="font-num flex shrink-0 items-center gap-2 border border-border px-2 py-1.5 sm:px-3 text-xs uppercase tracking-wider text-text-muted transition-colors hover:border-accent hover:text-text"
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
       <span
@@ -40,7 +40,7 @@ export function ThemeToggle() {
         style={{ background: theme === "dark" ? "var(--ink)" : "var(--paper)" }}
         aria-hidden
       />
-      {theme === "dark" ? "Dark" : "Light"}
+      <span className="hidden sm:inline">{theme === "dark" ? "Dark" : "Light"}</span>
     </button>
   );
 }

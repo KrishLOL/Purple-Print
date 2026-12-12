@@ -100,7 +100,7 @@ export function ComparePicker({ options }: { options: Option[] }) {
               <select
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value)}
-                className="font-num shrink-0 border border-border bg-surface px-2 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none"
+                className="font-num max-w-[45%] shrink-0 border border-border bg-surface px-2 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none"
                 aria-label="Filter by discipline"
               >
                 <option value={ALL_DISCIPLINES}>All disciplines</option>

@@ -51,7 +51,7 @@ export function RoadmapView({
         <select
           value={selectedSlug}
           onChange={(e) => changeDiscipline(e.target.value)}
-          className="font-num border border-border bg-surface px-3 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none"
+          className="font-num max-w-full border border-border bg-surface px-3 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none"
           aria-label="Choose a discipline"
         >
           {disciplines.map((d) => (
@@ -64,7 +64,7 @@ export function RoadmapView({
           value={selectedOverlaySlug ?? "none"}
           onChange={(e) => changeOverlay(e.target.value)}
           disabled={availableOverlays.length === 0}
-          className="font-num border border-border bg-surface px-3 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="font-num max-w-full border border-border bg-surface px-3 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           aria-label="Choose a double-degree program"
         >
           <option value="none">Single degree</option>

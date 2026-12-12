@@ -52,6 +52,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
   const { params, updateParams } = useBrowseParams();
   const [searchValue, setSearchValue] = useState(params.q);
   const [minReviewsValue, setMinReviewsValue] = useState(params.minReviews);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Resync local (typed-ahead) state when the URL changes from outside this
   // component — e.g. back/forward navigation — without an effect + rerender
@@ -96,6 +97,13 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
     updateParams({ term: next });
   }
 
+  const activeFilterCount =
+    params.discipline.length +
+    (params.tab === "courses"
+      ? params.year.length + params.term.length + (params.type !== "all" ? 1 : 0)
+      : 0) +
+    (params.minReviews > 0 ? 1 : 0);
+
   return (
     <div className="space-y-5 border border-border bg-surface p-4">
       <div>
@@ -115,6 +123,24 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
         />
       </div>
 
+      {/* Below lg the filter panel stacks above the results, so the full chip
+          list would push every result off the first screen on a phone. Keep
+          search visible and collapse the rest behind a toggle there; from lg
+          up the panel is a sidebar and is always expanded. */}
+      <button
+        type="button"
+        onClick={() => setFiltersOpen((open) => !open)}
+        aria-expanded={filtersOpen}
+        aria-controls="browse-filter-panel"
+        className="font-num flex w-full items-center justify-between border border-border px-3 py-2 text-xs uppercase tracking-wider text-text-muted transition-colors hover:border-accent hover:text-text lg:hidden"
+      >
+        <span>
+          Filters{activeFilterCount > 0 ? ` (${activeFilterCount} active)` : ""}
+        </span>
+        <span aria-hidden>{filtersOpen ? "−" : "+"}</span>
+      </button>
+
+      <div id="browse-filter-panel" className={`${filtersOpen ? "block" : "hidden"} space-y-5 lg:block`}>
       <div>
         <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Discipline</p>
         <div className="flex flex-wrap gap-2">
@@ -211,6 +237,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
           }}
           className="w-full accent-accent"
         />
+      </div>
       </div>
     </div>
   );

@@ -45,13 +45,13 @@ function SortHeader({
   );
 }
 
-const COURSE_GRID = "110px minmax(0,1fr) 48px 76px 68px 68px 68px 90px";
+const COURSE_GRID = "180px minmax(0,1fr) 48px 76px 68px 68px 68px 90px";
 const PROFESSOR_GRID = "minmax(0,1.3fr) minmax(0,1fr) 76px 76px 90px 76px";
 
 function CourseRowCells({ row }: { row: CourseRow }) {
   return (
     <>
-      <div role="cell" className="flex items-center gap-1.5 px-3 py-3 font-num text-sm">
+      <div role="cell" className="flex items-center gap-1.5 whitespace-nowrap px-3 py-3 font-num text-sm">
         {row.disciplineGlyph && (
           <DisciplineGlyph
             glyphKey={row.disciplineGlyph}
@@ -176,6 +176,9 @@ export function BrowseResults({
   const virtualize = count > VIRTUALIZE_THRESHOLD;
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  // TanStack Virtual returns functions the React Compiler can't memoize, so
+  // the compiler skips this component. That's the correct outcome here.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count,
     getScrollElement: () => scrollRef.current,
