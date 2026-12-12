@@ -1,0 +1,70 @@
+name: Sync official data
+
+# Every July, after Western publishes the next Academic Calendar, check the
+# seeded courses and professors against the official sources and open a pull
+# request with any updates. Merging it reseeds production
+# (seed-production.yml).
+#
+# The Vercel cron at /api/cron/sync-official-data starts this in July, which
+# keeps working even if GitHub pauses the schedule below on a quiet repo; the
+# schedule is a backup. Both runs update the same pull request, never two.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 14 3 7 *"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-official-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check official sources and update seed data
+        id: sync
+        run: pnpm sync:data --write --report "$RUNNER_TEMP/sync-report.md"
+
+      - name: Check the updated data
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          pnpm typecheck
+          pnpm exec vitest run lib/official-data
+
+      - name: Open or update the pull request
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-sync/official
+          delete-branch: true
+          add-paths: prisma/seed-data/*.ts
+          commit-message: "Update course and professor data from official sources"
+          title: "Yearly course and professor data update"
+          body-path: ${{ runner.temp }}/sync-report.md
+
+      - name: Open an issue for items that need a decision
+        if: steps.sync.outputs.changed != 'true' && steps.sync.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head -c 60000 "$RUNNER_TEMP/sync-report.md" > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Yearly data check: items need a decision" --body-file "$RUNNER_TEMP/issue.md"

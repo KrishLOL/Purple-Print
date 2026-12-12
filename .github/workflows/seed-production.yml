@@ -1,0 +1,67 @@
+name: Seed production
+
+# Applies merged changes to prisma/seed-data to the production database, so
+# merging a data-sync pull request is all it takes to update the live site.
+# The seed upserts by code and slug, so it is safe to run again; it never
+# creates sample reviews (SEED_FAKE_REVIEWS is unset).
+#
+# Needs the repository secret PRODUCTION_DATABASE_URL (the database's direct
+# connection string). Without it this workflow skips seeding and says so.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - prisma/seed-data/**
+      - prisma/seed.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-production
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+    steps:
+      - name: Check for the database secret
+        id: secret
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::PRODUCTION_DATABASE_URL is not set, so production was not reseeded. Add it under Settings > Secrets and variables > Actions, then run this workflow again."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secret.outputs.present == 'true'
+
+      - uses: pnpm/action-setup@v4
+        if: steps.secret.outputs.present == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.secret.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.secret.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the seed data
+        if: steps.secret.outputs.present == 'true'
+        run: |
+          pnpm typecheck
+          pnpm exec vitest run lib/official-data
+
+      - name: Seed production
+        if: steps.secret.outputs.present == 'true'
+        run: pnpm db:seed

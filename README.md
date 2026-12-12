@@ -29,6 +29,9 @@ Independent student project, not affiliated with Western University.
 - **Moderation.** Reviews are screened for profanity and personal allegations before they publish.
   Students can report reviews, and moderators work through a queue with a full action log.
   Rate limits are stored in Postgres, so they hold across serverless instances.
+- **Yearly data refresh.** Every July, a job checks every course against the academic calendar
+  and every professor against the department rosters, then opens a pull request with whatever
+  changed. Merging it updates the live database.
 - **Details.** Dark and light themes, per-page Open Graph images, JSON-LD, sitemap, and Sentry
   error monitoring.
 
@@ -65,9 +68,33 @@ Auth.js · Zod · Vitest and Playwright · Sentry · deployed on Vercel with Neo
 | Browse filters, sorting and URL state | `lib/browse/`, `components/browse/` |
 | `@uwo.ca` sign-in gate | `auth.ts` |
 | Course catalog, professors and degree progressions | `prisma/seed-data/` |
+| Yearly check against official sources | `scripts/sync-official-data.ts`, `lib/official-data/` |
 
 Course data comes from Western's academic calendar and professor data from official department
 rosters. No reviews are scraped. Every review on the site was written on the site.
+
+### Keeping the data current
+
+Course titles, prerequisites and faculty titles change from year to year. `pnpm sync:data` fetches
+each calendar subject page and faculty roster, compares them with `prisma/seed-data/`, and prints
+a report; `--write` also edits the seed files in place, changing only the values that differ.
+Some things are reported for a person to decide rather than applied: a course that left the
+calendar (it may have reviews), new engineering courses (they need a discipline and description),
+and professor removals when a roster failed to load or too many would go at once.
+
+It runs on its own:
+
+1. On the 1st of each month a Vercel cron calls `/api/cron/sync-official-data`. In July it starts
+   the `Sync official data` workflow. Other months it only re-enables the workflow, since GitHub
+   pauses scheduled workflows on quiet repositories.
+2. The workflow runs the sync and opens (or updates) a pull request with the report as its
+   description. A July schedule in the workflow itself is a backup.
+3. Merging the pull request triggers `Seed production`, which reseeds the live database.
+
+Setup: the repository secret `PRODUCTION_DATABASE_URL`, "Allow GitHub Actions to create and
+approve pull requests" under Settings > Actions > General, and the Vercel environment variables
+`CRON_SECRET` and `GITHUB_DISPATCH_TOKEN` (a fine-grained token for this repository with
+Actions: read and write).
 
 ## Running locally
 
@@ -106,6 +133,7 @@ To run Postgres locally instead, `docker compose up -d` and set
 | `pnpm db:seed` | Run `prisma/seed.ts` |
 | `pnpm db:reset` | Force-reset the schema and reseed |
 | `pnpm db:studio` | Prisma Studio |
+| `pnpm sync:data` | Check seed data against official sources (`--write` to apply) |
 
 ### Notes
 
