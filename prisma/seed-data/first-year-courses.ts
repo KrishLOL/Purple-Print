@@ -3,8 +3,9 @@ import type { Term } from "../../app/generated/prisma/client";
 /**
  * The 11 first-year common courses every Western Engineering student takes,
  * regardless of discipline. Codes/titles match the Western Academic Calendar
- * (westerncalendar.uwo.ca). Prerequisites/antirequisites are sourced
- * verbatim from the live calendar as of 2026-08.
+ * (westerncalendar.uwo.ca). Titles and prerequisites/antirequisites are
+ * kept in step with the live calendar by `pnpm sync:data`
+ * (scripts/sync-official-data.ts), which runs every July.
  */
 export const FIRST_YEAR_COURSES: Array<{
   code: string;
@@ -17,7 +18,7 @@ export const FIRST_YEAR_COURSES: Array<{
 }> = [
   {
     code: "NMM 1411A/B",
-    title: "Linear Algebra with Numerical Analysis for Engineers",
+    title: "Linear Algebra with Numerical Analysis for Engineering",
     description: "Vectors, matrices, and linear systems, with an introduction to the numerical methods engineers use to solve them.",
     termsOffered: ["FALL", "WINTER"],
     prerequisites: "Ontario Secondary School MHF4U or MCV4U, or MATH 0110A/B.",
@@ -34,7 +35,7 @@ export const FIRST_YEAR_COURSES: Array<{
     description: "Differential and integral calculus of one variable, built around engineering applications.",
     termsOffered: ["FALL"],
     prerequisites: "Ontario Secondary School MCV4U or equivalent, or MATH 0110A/B.",
-    antirequisites: "Calculus 1000A/B; Calculus 1500A/B; MATH 1225A/B; MATH 1230A/B.",
+    antirequisites: "Calculus 1000A/B, Calculus 1500A/B, MATH 1225A/B, MATH 1230A/B, the former Applied MATH 1412A/B, the former Applied MATH 1413.",
     // Same reasoning as NMM 1411A/B -- Calculus 1000A/B and Mathematics
     // 1225A/B, both listed antirequisites, are confirmed running in Summer
     // (as CALCULUS 1000A and MATH 1225A).
@@ -47,7 +48,7 @@ export const FIRST_YEAR_COURSES: Array<{
     // Also runs as NMM 1414A in Summer -- the same course under a different
     // session letter, confirmed on Western's Summer Academic Timetable.
     termsOffered: ["WINTER", "SUMMER"],
-    prerequisites: "NMM 1412A/B, Calculus 1000A/B, Calculus 1500A/B, or the former Applied MATH 1412A/B.",
+    prerequisites: "NMM 1412A/B, Calculus 1000A/B, or Calculus 1500A/B, or the former Applied MATH 1412A/B.",
     antirequisites: "Calculus 1301A/B; Calculus 1501A/B; the former Applied MATH 1413; the former Applied MATH 1414A/B.",
     summerEquivalentNote: "Calculus 1301A/B and Calculus 1501A/B — both listed antirequisites — also run in Summer, if NMM 1414A doesn't fit your schedule.",
   },
@@ -61,11 +62,11 @@ export const FIRST_YEAR_COURSES: Array<{
   },
   {
     code: "CHEM 1302A/B",
-    title: "Chemistry for Engineers",
+    title: "Discovering Chemical Energetics",
     description: "General chemistry — reactions, materials, and thermodynamics — framed around engineering practice.",
     termsOffered: ["FALL", "WINTER"],
     prerequisites: "Grade 12U Chemistry (SCH4U) or equivalent. Grade 12U Advanced Functions (MHF4U) or Calculus & Vectors (MCV4U), or MATH 0110A/B or 0105A/B, is strongly recommended.",
-    antirequisites: "Ontario High School SCH4U or equivalent; CHEM 0010; any university-level Chemistry course.",
+    antirequisites: "The former CHEM 1024A/B.",
   },
   {
     code: "ES 1021A/B",
@@ -115,7 +116,7 @@ export const FIRST_YEAR_COURSES: Array<{
     title: "Physics for Engineering Students II",
     description: "Electricity, magnetism, and modern physics, continuing from Physics for Engineering Students I.",
     termsOffered: ["FALL", "WINTER"],
-    prerequisites: "PHYS 1401A/B or PHYS 1501A/B; NMM 1412A/B (preferred) or Calculus 1000A/B or Calculus 1500A/B or the former Applied MATH 1412A/B, or permission of the department.",
+    prerequisites: "One of PHYS 1401A/B or PHYS 1501A/B; NMM 1412A/B (preferred) or Calculus 1000A/B or Calculus 1500A/B or the former Applied MATH 1412A/B, or permission of the Department.",
     antirequisites: "PHYS 1021; PHYS 1102A/B; PHYS 1202A/B; PHYS 1502A/B; the former PHYS 1029A/B; the former PHYS 1302A/B.",
   },
 ];

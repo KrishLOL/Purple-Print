@@ -27,7 +27,7 @@ export const SHARED_COURSES: UpperYearCourse[] = [
     termsOffered: ["FALL", "WINTER"] as Term[],
     isCore: true,
     prerequisites: "NMM 1411A/B or the former Applied MATH 1411A/B, and NMM 1414A/B or the former Applied MATH 1414A/B or the former Applied MATH 1413.",
-    antirequisites: "Applied MATH 2402A/B; the former NMM 2270A/B.",
+    antirequisites: "Applied MATH 2402A/B or the former Applied MATH 2270A/B.",
   },
   {
     code: "NMM 2276A/B",
@@ -57,7 +57,7 @@ export const SHARED_COURSES: UpperYearCourse[] = [
     termsOffered: ["FALL", "WINTER"] as Term[],
     isCore: true,
     prerequisites: "NMM 2270A/B or the former Applied MATH 2270A/B, and NMM 2276A/B or the former Applied MATH 2276A/B.",
-    antirequisites: "Applied MATH 3413A/B; Applied MATH 3815A/B; the former Applied MATH 3415A/B.",
+    antirequisites: "Applied MATH 3413A/B.",
   },
   {
     code: "SS 2141A/B",
@@ -66,8 +66,8 @@ export const SHARED_COURSES: UpperYearCourse[] = [
     yearLevel: 2,
     termsOffered: ["FALL", "WINTER"] as Term[],
     isCore: true,
-    prerequisites: "None.",
-    antirequisites: "All other introductory statistics courses except Data Science 1000A/B, SS 1023A/B, or SS 1024A/B -- see the calendar for the full cross-faculty list.",
+    prerequisites: "0.5 course from Calculus 1000A/B, Calculus 1500A/B, NMM 1412A/B, the former Applied MATH 1412A/B, plus 0.5 course from Calculus 1301A/B, Calculus 1501A/B, NMM 1414A/B, the former Applied MATH 1414A/B. The former Applied MATH 1413 may also be used to meet this 1.0 course prerequisite.",
+    antirequisites: "All other courses in Introductory Statistics (except DS 1000A/B, SS 1023A/B or SS 1024A/B): BIOL 2244A/B, ECON 2122A/B, ECON 2222A/B, Geography and Environment 2210A/B, HS 3801A/B, MOS 2242A/B, PSYCH 2811A/B or the former PSYCH 2810, PSYCH 2801F/G or the former PSYCH 2820E, PSYCH 2830A/B, PSYCH 2850A/B, PSYCH 2851A/B, SOC 2205A/B, SS 2035, SS 2143A/B, SS 2244A/B, SS 2858A/B, the former Social Work 2207A/B.",
   },
   {
     code: "SS 2143A/B",
@@ -76,8 +76,8 @@ export const SHARED_COURSES: UpperYearCourse[] = [
     yearLevel: 2,
     termsOffered: ["FALL", "WINTER"] as Term[],
     isCore: true,
-    prerequisites: "None.",
-    antirequisites: "All other introductory statistics courses except SS 1023A/B, Data Science 1000A/B, or SS 1024A/B -- see the calendar for the full cross-faculty list.",
+    prerequisites: "0.5 course from NMM 1412A/B, Calculus 1000A/B, Calculus 1500A/B, the former Applied MATH 1412A/B, plus 0.5 course from NMM 1414A/B, Calculus 1301A/B, Calculus 1501A/B, the former Applied MATH 1414A/B. The former Applied MATH 1413 may also be used to meet this 1.0 course prerequisite.",
+    antirequisites: "All other courses in Introductory Statistics (except SS 1023A/B, DS 1000A/B or SS 1024A/B): BIOL 2244A/B, ECON 2122A/B, ECON 2222A/B, Geography and Environment 2210A/B, HS 3801A/B, MOS 2242A/B, PSYCH 2811A/B or the former PSYCH 2810, PSYCH 2801F/G or the former PSYCH 2820E, PSYCH 2830A/B, PSYCH 2850A/B, PSYCH 2851A/B, Social Work 2207A/B, SOC 2205A/B, SS 2035, SS 2141A/B, SS 2244A/B, SS 2858A/B.",
   },
   {
     code: "WRIT 2130F/G",
@@ -106,7 +106,7 @@ export const SHARED_COURSES: UpperYearCourse[] = [
     yearLevel: 3,
     termsOffered: ["FALL", "WINTER"] as Term[],
     isCore: true,
-    prerequisites: "Completion of second year of the AISE or Software Engineering program, or permission of the department.",
+    prerequisites: "(DS 1200A/B or CS 1026A/B or CS 1027A/B or CS 2120A/B or Digital Humanities 2220A/B or ES 1036A/B or DS 2000A/B or Integrated Science 2002B or SS 2864A/B); (DS 2000A/B or Integrated Science 2002B or SS 2857A/B or 0.5 course from the Introductory Statistics Course List); (MATH 1600A/B or NMM 1411A/B or the former Applied MATH 1411A/B or DS 2100A); (Calculus 1000A/B or Calculus 1500A/B or NMM 1412A/B or the former Applied MATH 1412A/B or DS 2100A). Note that DS 2000A/B, Integrated Science 2002B and DS 2100A can be used to fulfill multiple prerequisites.",
     antirequisites: "The former CS 4414A/B; the former SS 3850F/G; the former SE 4460A/B.",
   },
 ];

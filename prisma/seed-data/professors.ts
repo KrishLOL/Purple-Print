@@ -16,6 +16,9 @@
  * kept on a guess; a missing instructor can be added back through the
  * review form's "Other" professor option and moderator promotion.
  *
+ * `pnpm sync:data` (scripts/sync-official-data.ts) repeats this check every
+ * July: it updates titles that changed and drops anyone no longer listed.
+ *
  * Course codes with no plausible instructor found at all after two research
  * passes (e.g. most of AISE, all of IE and ELI, most of BME -- newer or
  * smaller programs with little public presence to cross-reference against)
@@ -70,7 +73,7 @@ export const REAL_PROFESSORS: RealProfessorSeed[] = [
 
   // Added from an explicit course mention on the professor's own department
   // bio (eng.uwo.ca), rather than an RMP course tag.
-  { firstName: "Angela", lastName: "Mawdsley", slug: "angela-mawdsley", title: "Assistant Professor (joint with Thompson Centre)", disciplineSlug: "first-year", courseCodes: ["ES 1050"] },
+  { firstName: "Angela", lastName: "Mawdsley", slug: "angela-mawdsley", title: "Assistant Professor", disciplineSlug: "first-year", courseCodes: ["ES 1050"] },
   // Her department bio names "mechanics of materials" and "steel design" as
   // her teaching focus -- exact title matches to CEE 2202A/B and CEE
   // 3346A/B respectively.
