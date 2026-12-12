@@ -4,13 +4,17 @@
  * per-professor course tags (medium-confidence-or-better matches only) and
  * official eng.uwo.ca sources -- a department bio explicitly naming a
  * course/teaching-focus area, or a course outline / "Teaching" page citing
- * an instructor directly. Titles are the real ones published on each
- * department's faculty roster (eng.uwo.ca), retrieved 24 Aug 2026 -- where
- * a professor isn't on one of the four core department rosters
- * (Physics/Chemistry/Applied Math service-course instructors, or programs
- * outside those four departments), `title` falls back to a generic
- * "Professor" rather than guessing a specific rank that was never actually
- * confirmed.
+ * an instructor directly.
+ *
+ * Every name and title below was checked on 12 Dec 2026 against an official
+ * Western faculty listing: the Electrical & Computer, Mechanical & Materials,
+ * Civil & Environmental, and Chemical & Biochemical Engineering rosters on
+ * eng.uwo.ca, and the Physics & Astronomy and Chemistry rosters for
+ * first-year service courses. Titles follow those listings (rank plus any
+ * administrative role), minus personal details such as leave status. Anyone
+ * who could not be found on an official listing was removed rather than
+ * kept on a guess; a missing instructor can be added back through the
+ * review form's "Other" professor option and moderator promotion.
  *
  * Course codes with no plausible instructor found at all after two research
  * passes (e.g. most of AISE, all of IE and ELI, most of BME -- newer or
@@ -30,18 +34,14 @@ export const REAL_PROFESSORS: RealProfessorSeed[] = [
   { firstName: "Anestis", lastName: "Dounavis", slug: "anestis-dounavis", title: "Associate Professor", disciplineSlug: "electrical", courseCodes: ["ECE 2205A/B", "ECE 2277A/B", "MSE 2233A/B"] },
   { firstName: "Abdelkader", lastName: "Ouda", slug: "abdelkader-ouda", title: "Associate Professor", disciplineSlug: "electrical", courseCodes: ["ECE 2205A/B", "SE 2203A/B", "SE 2205A/B", "SE 4452A/B", "ECE 4436A/B", "ES 1036A/B"] },
   { firstName: "Quazi", lastName: "Rahman", slug: "quazi-rahman", title: "Associate Professor", disciplineSlug: "software", courseCodes: ["ES 1036A/B", "MSE 2233A/B", "SE 2205A/B", "SE 2250A/B"] },
-  { firstName: "Abdelkader", lastName: "Baayoun", slug: "abdelkader-baayoun", title: "Professor", disciplineSlug: "mechanical", courseCodes: ["ES 1021A/B", "MSE 3301A/B"] },
   { firstName: "Liying", lastName: "Jiang", slug: "liying-jiang", title: "Professor", disciplineSlug: "mechanical", courseCodes: ["MME 2202A/B", "MME 3325A/B", "MSE 2202A/B"] },
   { firstName: "Louis", lastName: "Ferreira", slug: "louis-ferreira", title: "Associate Professor", disciplineSlug: "mechanical", courseCodes: ["MME 2259A/B", "MME 4499", "BME 4400E"] },
   { firstName: "Jeffrey", lastName: "Wood", slug: "jeff-wood", title: "Professor; Associate Dean, Undergraduate Studies (Engineering)", disciplineSlug: "first-year", courseCodes: ["ES 1021A/B"] },
-  { firstName: "Aiham", lastName: "Adawi", slug: "aiham-adawi", title: "Professor", disciplineSlug: "first-year", courseCodes: ["ES 1022Y"] },
   { firstName: "Yang", lastName: "Zhao", slug: "yang-zhao", title: "Associate Professor", disciplineSlug: "first-year", courseCodes: ["ES 1021A/B"] },
-  { firstName: "John", lastName: "Dickinson", slug: "john-dickinson", title: "Professor", disciplineSlug: "first-year", courseCodes: ["ES 1050"] },
-  { firstName: "Daniel", lastName: "Rosin", slug: "daniel-rosin", title: "Professor", disciplineSlug: "first-year", courseCodes: ["BUS 1299E"] },
   { firstName: "Hanif", lastName: "Ladak", slug: "hanif-ladak", title: "Professor", disciplineSlug: "electrical", courseCodes: ["ECE 4457A/B"] },
   { firstName: "Ilia", lastName: "Polushin", slug: "ilia-polushin", title: "Associate Professor", disciplineSlug: "electrical", courseCodes: ["ECE 3332A/B"] },
   { firstName: "Jagath", lastName: "Samarabandu", slug: "jagath-samarabandu", title: "Professor", disciplineSlug: "software", courseCodes: ["SE 2250A/B"] },
-  { firstName: "Bogdan", lastName: "Tudose", slug: "bogdan-tudose", title: "Professor", disciplineSlug: "first-year", courseCodes: ["NMM 1412A", "NMM 1411A/B", "NMM 1414B"] },
+  { firstName: "Bogdan", lastName: "Tudose", slug: "bogdan-tudose", title: "Assistant Professor", disciplineSlug: "first-year", courseCodes: ["NMM 1412A", "NMM 1411A/B", "NMM 1414B"] },
   { firstName: "Roy", lastName: "Eagleson", slug: "roy-eagleson", title: "Professor", disciplineSlug: "electrical", courseCodes: ["ECE 4416"] },
   { firstName: "Abdallah", lastName: "Shami", slug: "abdallah-shami", title: "Professor and Department Chair", disciplineSlug: "electrical", courseCodes: ["ECE 4436A/B"] },
   { firstName: "Sohrab", lastName: "Rohani", slug: "sohrab-rohani", title: "Professor", disciplineSlug: "chemical", courseCodes: ["CBE 2224A/B"] },
@@ -61,12 +61,12 @@ export const REAL_PROFESSORS: RealProfessorSeed[] = [
   { firstName: "Arash", lastName: "Reyhani-Masoleh", slug: "arash-reyhani-masoleh", title: "Professor", disciplineSlug: "electrical", courseCodes: ["ECE 3349A/B", "ECE 2277A/B"] },
   { firstName: "Rajiv", lastName: "Varma", slug: "rajiv-varma", title: "Professor", disciplineSlug: "electrical", courseCodes: ["ECE 3333A/B", "ECE 4464A/B"] },
   { firstName: "James", lastName: "Johnson", slug: "jim-johnson", title: "Professor; Graham King Research Chair", disciplineSlug: "mechanical", courseCodes: ["MME 3380A/B"] },
-  { firstName: "Amarjeet", lastName: "Bassi", slug: "amarjeet-bassi", title: "Professor and Chair (on admin leave)", disciplineSlug: "chemical", courseCodes: ["CBE 2220A/B", "CBE 2290A/B"] },
-  { firstName: "Silvia", lastName: "Mittler", slug: "silvia-mittler", title: "Professor", disciplineSlug: "first-year", courseCodes: ["PHYS 1401A/B"] },
-  { firstName: "Andrea", lastName: "Soddu", slug: "andrea-soddu", title: "Professor", disciplineSlug: "first-year", courseCodes: ["PHYS 1401A/B"] },
-  { firstName: "Mark", lastName: "Baker", slug: "mark-baker", title: "Professor", disciplineSlug: "first-year", courseCodes: ["PHYS 1402A/B"] },
+  { firstName: "Amarjeet", lastName: "Bassi", slug: "amarjeet-bassi", title: "Professor", disciplineSlug: "chemical", courseCodes: ["CBE 2220A/B", "CBE 2290A/B"] },
+  { firstName: "Silvia", lastName: "Mittler", slug: "silvia-mittler", title: "Professor Emeritus", disciplineSlug: "first-year", courseCodes: ["PHYS 1401A/B"] },
+  { firstName: "Andrea", lastName: "Soddu", slug: "andrea-soddu", title: "Associate Professor", disciplineSlug: "first-year", courseCodes: ["PHYS 1401A/B"] },
+  { firstName: "Mark", lastName: "Baker", slug: "mark-baker", title: "Assistant Professor", disciplineSlug: "first-year", courseCodes: ["PHYS 1402A/B"] },
   { firstName: "Zhifeng", lastName: "Ding", slug: "zhifeng-ding", title: "Professor", disciplineSlug: "first-year", courseCodes: ["CHEM 1302A/B"] },
-  { firstName: "Christina", lastName: "Booker", slug: "christina-booker", title: "Professor", disciplineSlug: "first-year", courseCodes: ["CHEM 1302A/B"] },
+  { firstName: "Christina", lastName: "Booker", slug: "christina-booker", title: "Assistant Professor", disciplineSlug: "first-year", courseCodes: ["CHEM 1302A/B"] },
 
   // Added from an explicit course mention on the professor's own department
   // bio (eng.uwo.ca), rather than an RMP course tag.
@@ -110,7 +110,7 @@ export const REAL_PROFESSORS: RealProfessorSeed[] = [
   { firstName: "Katarina", lastName: "Grolinger", slug: "katarina-grolinger", title: "Associate Professor", disciplineSlug: "software", courseCodes: ["SE 3309A/B", "SE 3313A/B"] },
   { firstName: "Fang", lastName: "Fang", slug: "fang-fang", title: "Assistant Professor", disciplineSlug: "electrical", courseCodes: ["ECE 4436A/B"] },
   { firstName: "Valerie", lastName: "Platsko", slug: "valerie-platsko", title: "Lecturer", disciplineSlug: "software", courseCodes: ["SE 4455A/B"] },
-  { firstName: "Elvis", lastName: "Chen", slug: "elvis-chen", title: "Assistant Professor; Chair, IEEE EMBS London Chapter", disciplineSlug: "aise", courseCodes: ["AISE 3350A/B"] },
+  { firstName: "Elvis", lastName: "Chen", slug: "elvis-chen", title: "Assistant Professor", disciplineSlug: "aise", courseCodes: ["AISE 3350A/B"] },
   { firstName: "Abbas", lastName: "Samani", slug: "abbas-samani", title: "Professor", disciplineSlug: "mechatronics", courseCodes: ["MSE 4499"] },
   { firstName: "Luiz", lastName: "Capretz", slug: "luiz-capretz", title: "Professor", disciplineSlug: "software", courseCodes: ["SE 3352A/B"] },
   { firstName: "James", lastName: "Lacefield", slug: "james-lacefield", title: "Professor", disciplineSlug: "electrical", courseCodes: ["ECE 2277A/B"] },
@@ -118,7 +118,7 @@ export const REAL_PROFESSORS: RealProfessorSeed[] = [
   { firstName: "Lyndon", lastName: "Brown", slug: "lyndon-brown", title: "Associate Professor", disciplineSlug: "electrical", courseCodes: ["ECE 2205A/B"] },
   { firstName: "Yimin", lastName: "Yang", slug: "yimin-yang", title: "Assistant Professor", disciplineSlug: "software", courseCodes: ["SE 2202A/B"] },
   { firstName: "Hamid", lastName: "Abdolvand", slug: "hamid-abdolvand", title: "Associate Professor; Tier 2 CRC in Advanced Materials for Low-Emission Energies", disciplineSlug: "first-year", courseCodes: ["ES 1021A/B"] },
-  { firstName: "Christopher", lastName: "DeGroot", slug: "christopher-degroot", title: "Assistant Professor", disciplineSlug: "mechanical", courseCodes: ["MME 2213A/B", "ES 1021A/B", "MME 4499"] },
+  { firstName: "Christopher", lastName: "DeGroot", slug: "christopher-degroot", title: "Associate Professor", disciplineSlug: "mechanical", courseCodes: ["MME 2213A/B", "ES 1021A/B", "MME 4499"] },
   { firstName: "Thomas", lastName: "Jenkyn", slug: "thomas-jenkyn", title: "Associate Professor", disciplineSlug: "mechanical", courseCodes: ["MME 2213A/B"] },
   { firstName: "George", lastName: "Knopf", slug: "george-knopf", title: "Professor; Director, Engineering in Medicine (MEng)", disciplineSlug: "mechanical", courseCodes: ["MME 2259A/B"] },
   { firstName: "Emily", lastName: "Lalone", slug: "emily-lalone", title: "Associate Professor; Associate Director, Biomedical Engineering (Undergraduate)", disciplineSlug: "mechanical", courseCodes: ["MME 2202A/B", "BME 3201A/B"] },
