@@ -1,50 +1,98 @@
 # Purpleprint
 
-Course and professor reviews for Western University's Faculty of Engineering. Not affiliated
-with Western University or the Faculty of Engineering — built by students, reviews are
-site-native only (no scraped data).
+**Course and professor reviews for Western University's Faculty of Engineering.**
+
+[purpleprint.engineering](https://purpleprint.engineering)
+
+![Purpleprint homepage](docs/screenshots/home.png)
+
+Purpleprint helps Western Engineering students choose courses: anonymous reviews from students who
+took them, a term-by-term map of every discipline's degree, and a graph of how prerequisites
+connect. Only verified `@uwo.ca` students can post, and every review shows a discipline and
+graduation year, never a name.
+
+Independent student project, not affiliated with Western University.
+
+## Features
+
+- **Course and professor pages.** Ratings for usefulness, difficulty, workload and grades, with
+  small samples smoothed by a Bayesian average so a single 5-star review can't top the rankings.
+- **Browse and compare.** All 307 courses and 74 professors, filtered by discipline, year, term and
+  review count. Filters live in the URL, so a filtered view can be shared and survives
+  back/forward navigation. The list is virtualized so it stays fast.
+- **Degree roadmap.** Each discipline's official progression laid out term by term, elective slots
+  included, with overlays for the AISE and Biomedical double degrees.
+- **Prerequisite paths.** A dependency graph parsed from the academic calendar's free-text
+  prerequisites. Only links that resolve to a real course in the catalog are drawn.
+- **Verified, anonymous reviews.** Passwordless sign-in with a one-time email code, limited to
+  `@uwo.ca` addresses. Reviews show only a self-declared discipline and class year.
+- **Moderation.** Reviews are screened for profanity and personal allegations before they publish.
+  Students can report reviews, and moderators work through a queue with a full action log.
+  Rate limits are stored in Postgres, so they hold across serverless instances.
+- **Details.** Dark and light themes, per-page Open Graph images, JSON-LD, sitemap, and Sentry
+  error monitoring.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/course.png" alt="Course page with rating dials and workload and grade distributions"></td>
+    <td><img src="docs/screenshots/roadmap.png" alt="Term-by-term degree roadmap for Software Engineering"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/browse.png" alt="Browse page with filters and a sortable course table"></td>
+    <td><img src="docs/screenshots/paths.png" alt="Prerequisite graph for Chemical Engineering"></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/mobile-course.png" alt="Course page on a phone" width="300"></p>
+
+<sub>Screenshots are from a local build seeded with sample reviews.</sub>
 
 ## Stack
 
-Next.js 16 (App Router, TS strict) · Tailwind CSS v4 · Prisma 7 (`prisma-client` generator,
-`@prisma/adapter-pg`) · PostgreSQL · Zod · Vitest.
+Next.js 16 (App Router, React 19, strict TypeScript) · Tailwind CSS v4 · PostgreSQL with Prisma 7 ·
+Auth.js · Zod · Vitest and Playwright · Sentry · deployed on Vercel with Neon Postgres.
 
-## Getting started
+## How it works
+
+| Area | Where |
+| --- | --- |
+| Rating aggregation and Bayesian smoothing | `lib/ratings.ts` |
+| Prerequisite parsing into a course graph | `lib/prereq-graph.ts` |
+| Review screening (profanity, allegations, wrong-professor checks) | `lib/moderation.ts` |
+| Postgres-backed rate limiting | `lib/rate-limit.ts` |
+| Browse filters, sorting and URL state | `lib/browse/`, `components/browse/` |
+| `@uwo.ca` sign-in gate | `auth.ts` |
+| Course catalog, professors and degree progressions | `prisma/seed-data/` |
+
+Course data comes from Western's academic calendar and professor data from official department
+rosters. No reviews are scraped. Every review on the site was written on the site.
+
+## Running locally
+
+Requires Node 20+, pnpm and a Postgres database.
 
 ```bash
 pnpm install
-cp .env.example .env      # then fill in DATABASE_URL etc. — see "Database" below
-pnpm db:push                # push the schema
-pnpm db:seed                # seed disciplines (+ courses/profs/reviews from milestone 2 on)
+cp .env.example .env   # fill in DATABASE_URL and the auth settings
+pnpm db:push           # create the schema
+pnpm db:seed           # load disciplines, courses, professors and degree progressions
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The design system lives at `/styleguide`.
+Open [http://localhost:3000](http://localhost:3000). The design system is at `/styleguide`. To
+add sample reviews for local development, seed with `SEED_FAKE_REVIEWS=true pnpm db:seed`.
 
 ### Database
 
-Point `DATABASE_URL` at any reachable Postgres instance. This project develops against a free
-[Neon](https://neon.tech) Postgres branch — it needs no local install and doesn't sit behind a
-process you have to keep alive. Two things worth knowing if you're on Neon too:
+Any reachable Postgres works. The project develops against a free [Neon](https://neon.tech)
+branch: use the direct (non-pooled) connection string with `sslmode=require`. Neon reads can lag
+a just-committed write by a second or two. The app never reads back its own write in the same
+request, but test helpers that do should poll (see `tests/e2e/report-review.spec.ts`).
 
-- Use the direct (non-pooled) connection string, `sslmode=require`.
-- Reads can lag a just-committed write by up to ~1-2s on Neon's proxy. The app itself never
-  reads its own write in the same request, so this doesn't affect normal usage — but if you
-  write test helpers that read back a mutation immediately, poll instead of reading once (see
-  `tests/e2e/report-review.spec.ts` for the pattern).
-
-Two local alternatives are also wired up, though both proved less reliable during development
-than just using Neon:
-
-- **`prisma dev`** — `pnpm db:dev` starts it, `pnpm exec prisma dev ls` shows the connection
-  strings. Use the raw TCP `postgres://...` string (not the `prisma+postgres://` one) for
-  `DATABASE_URL` — the driver adapter needs a wire-protocol-compatible URL, not Prisma's proxy
-  protocol. In practice this crashed/dropped its connection often enough to be unusable for a
-  full day of work; if you hit `ECONNREFUSED` or "Connection terminated unexpectedly" repeatedly,
-  switch to Neon or Docker rather than fighting it.
-- **Docker** — `docker-compose.yml` is included if you'd rather run real Postgres locally. Switch
-  `DATABASE_URL` to `postgresql://weu:weu@localhost:5432/purpleprint?schema=public` and run
-  `docker compose up -d`.
+To run Postgres locally instead, `docker compose up -d` and set
+`DATABASE_URL=postgresql://weu:weu@localhost:5432/purpleprint?schema=public`.
 
 ### Scripts
 
@@ -52,20 +100,21 @@ than just using Neon:
 | --- | --- |
 | `pnpm dev` / `build` / `start` | Next.js |
 | `pnpm lint` | ESLint |
-| `pnpm test` | Vitest (unit tests) |
-| `pnpm test:e2e` | Playwright (end-to-end tests; starts `pnpm dev` itself if it isn't already running) |
-| `pnpm db:dev` | Start local Postgres via `prisma dev` (see caveats above) |
-| `pnpm db:push` | Push `prisma/schema.prisma` to the DB |
+| `pnpm test` | Vitest unit tests (the rate-limit tests need a database) |
+| `pnpm test:e2e` | Playwright end-to-end tests (starts `pnpm dev` if it isn't running) |
+| `pnpm db:push` | Push `prisma/schema.prisma` to the database |
 | `pnpm db:seed` | Run `prisma/seed.ts` |
 | `pnpm db:reset` | Force-reset the schema and reseed |
 | `pnpm db:studio` | Prisma Studio |
 
-## Notes for this codebase
+### Notes
 
-- Prisma 7 requires a driver adapter (`@prisma/adapter-pg`) — see `lib/db.ts`. There is no
-  bare-URL `new PrismaClient()` mode anymore.
-- The generated Prisma client lives at `app/generated/prisma` (gitignored, regenerated by
-  `prisma generate` / on install). It's excluded from ESLint and shouldn't be hand-edited.
-- Design tokens are CSS custom properties in `app/globals.css`, mapped into Tailwind via
-  `@theme inline`. Dark is the default theme; light is opt-in via `data-theme="light"` on
-  `<html>` (see `components/theme-toggle.tsx`).
+- Prisma 7 requires a driver adapter (`@prisma/adapter-pg`, see `lib/db.ts`).
+- The generated Prisma client is written to `app/generated/prisma`. It's gitignored, rebuilt on
+  install, and shouldn't be edited by hand.
+- Design tokens are CSS custom properties in `app/globals.css`, mapped into Tailwind with
+  `@theme inline`. Dark is the default theme. Light is set with `data-theme="light"` on `<html>`.
+
+## License
+
+[MIT](LICENSE)
