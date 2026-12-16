@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { CornerCard } from "@/components/ui/corner-card";
@@ -13,8 +13,20 @@ import {
 } from "@/lib/review-schema";
 import { submitReview } from "@/app/review/new/actions";
 import { findMentionedOtherProfessor } from "@/lib/moderation";
+import {
+  courseMatchesFilters,
+  courseMatchesQuery,
+  disciplinesOfferingDoubleDegree,
+  EMPTY_COURSE_FILTERS,
+  hasActiveFilters,
+  type CourseFilters,
+  type FilterableCourse,
+} from "@/lib/review/course-filters";
 
-type CourseOption = { id: string; code: string; title: string };
+type CourseOption = FilterableCourse;
+type DisciplineOption = { slug: string; code: string; name: string; isCombinedDegree: boolean };
+
+const COURSE_FILTERS_STORAGE_KEY = "purpleprint:review-course-filters";
 type ProfessorOption = {
   id: string;
   firstName: string;
@@ -101,10 +113,14 @@ export function ReviewWizard({
   courses,
   professors,
   initialCourseId,
+  disciplines,
+  defaultFilters,
 }: {
   courses: CourseOption[];
   professors: ProfessorOption[];
   initialCourseId: string | null;
+  disciplines: DisciplineOption[];
+  defaultFilters: CourseFilters;
 }) {
   const router = useRouter();
   const [step, setStep] = useState(0);
@@ -237,7 +253,13 @@ export function ReviewWizard({
       </div>
 
       {step === 0 && (
-        <CourseStep courses={courses} value={draft.courseId} onChange={(id) => update("courseId", id)} />
+        <CourseStep
+          courses={courses}
+          disciplines={disciplines}
+          defaultFilters={defaultFilters}
+          value={draft.courseId}
+          onChange={(id) => update("courseId", id)}
+        />
       )}
 
       {step === 1 && (
@@ -333,49 +355,227 @@ export function ReviewWizard({
   );
 }
 
+const MAX_LISTED_COURSES = 100;
+
+function loadStoredFilters(): CourseFilters | null {
+  try {
+    const raw = window.localStorage.getItem(COURSE_FILTERS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CourseFilters>;
+    return {
+      discipline: typeof parsed.discipline === "string" ? parsed.discipline : "",
+      year: typeof parsed.year === "number" ? parsed.year : null,
+      doubleDegree: typeof parsed.doubleDegree === "string" ? parsed.doubleDegree : "",
+    };
+  } catch {
+    return null;
+  }
+}
+
+function FilterSelect({
+  id,
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-text-muted">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full border bg-surface px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none ${
+          value ? "border-accent/60 text-text" : "border-border text-text-muted"
+        }`}
+      >
+        {children}
+      </select>
+    </div>
+  );
+}
+
 function CourseStep({
   courses,
+  disciplines,
+  defaultFilters,
   value,
   onChange,
 }: {
   courses: CourseOption[];
+  disciplines: DisciplineOption[];
+  defaultFilters: CourseFilters;
   value: string | null;
   onChange: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return courses.slice(0, 30);
-    return courses
-      .filter((c) => c.code.toLowerCase().includes(q) || c.title.toLowerCase().includes(q))
-      .slice(0, 30);
-  }, [courses, query]);
+  const [filters, setFilters] = useState<CourseFilters>(defaultFilters);
+  const [filtersLoaded, setFiltersLoaded] = useState(false);
+
+  // The last filters this student used win over their profile default, so
+  // reviewing a second course starts where the first one left off. Read after
+  // mount only: localStorage doesn't exist on the server.
+  useEffect(() => {
+    const stored = loadStoredFilters();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (stored) setFilters(stored);
+    setFiltersLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!filtersLoaded) return;
+    window.localStorage.setItem(COURSE_FILTERS_STORAGE_KEY, JSON.stringify(filters));
+  }, [filters, filtersLoaded]);
+
+  const coreDisciplines = useMemo(
+    () =>
+      disciplines
+        .filter((d) => !d.isCombinedDegree)
+        // First Year leads: it's where everyone starts.
+        .sort((a, b) => Number(b.slug === "first-year") - Number(a.slug === "first-year")),
+    [disciplines],
+  );
+  const doubleDegrees = useMemo(() => disciplines.filter((d) => d.isCombinedDegree), [disciplines]);
+  const offering = useMemo(
+    () => (filters.doubleDegree ? disciplinesOfferingDoubleDegree(courses, filters.doubleDegree) : null),
+    [courses, filters.doubleDegree],
+  );
+  const disciplineOptions = offering ? coreDisciplines.filter((d) => offering.has(d.slug)) : coreDisciplines;
+  const yearOptions = filters.doubleDegree ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+
+  function setDoubleDegree(slug: string) {
+    setFilters((prev) => {
+      const next = { ...prev, doubleDegree: slug };
+      if (slug && next.discipline && !disciplinesOfferingDoubleDegree(courses, slug).has(next.discipline)) {
+        next.discipline = "";
+      }
+      if (!slug && next.year === 5) next.year = null;
+      return next;
+    });
+  }
+
+  const filtering = hasActiveFilters(filters);
+  const matches = useMemo(
+    () => courses.filter((c) => courseMatchesFilters(c, filters) && courseMatchesQuery(c, query)),
+    [courses, filters, query],
+  );
+  const listed = !filtering && !query.trim() ? matches.slice(0, 30) : matches.slice(0, MAX_LISTED_COURSES);
+  const selected = courses.find((c) => c.id === value) ?? null;
 
   return (
     <div>
       <h2 className="mb-3 text-lg font-semibold">Which course?</h2>
+
+      <div className="mb-3 grid gap-3 sm:grid-cols-3">
+        <FilterSelect
+          id="course-filter-discipline"
+          label="Discipline"
+          value={filters.discipline}
+          onChange={(v) => setFilters((prev) => ({ ...prev, discipline: v }))}
+        >
+          <option value="">Any discipline</option>
+          {disciplineOptions.map((d) => (
+            <option key={d.slug} value={d.slug}>
+              {d.name}
+            </option>
+          ))}
+        </FilterSelect>
+        <FilterSelect
+          id="course-filter-year"
+          label="Year"
+          value={filters.year ? String(filters.year) : ""}
+          onChange={(v) => setFilters((prev) => ({ ...prev, year: v ? Number(v) : null }))}
+        >
+          <option value="">Any year</option>
+          {yearOptions.map((y) => (
+            <option key={y} value={y}>
+              Year {y}
+            </option>
+          ))}
+        </FilterSelect>
+        <FilterSelect
+          id="course-filter-double-degree"
+          label="Double degree"
+          value={filters.doubleDegree}
+          onChange={setDoubleDegree}
+        >
+          <option value="">None</option>
+          {doubleDegrees.map((d) => (
+            // Code first: the full names are long and the closed select truncates them.
+            <option key={d.slug} value={d.slug}>
+              {d.code} · {d.name}
+            </option>
+          ))}
+        </FilterSelect>
+      </div>
+
+      <label htmlFor="course-search" className="sr-only">
+        Search courses
+      </label>
       <input
+        id="course-search"
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search by code or title"
-        className="mb-3 w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+        placeholder={filtering ? "Search within these courses" : "Search by code or title"}
+        className="mb-2 w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
       />
+
+      <div className="mb-2 flex min-h-6 items-center justify-between gap-3 text-xs text-text-muted">
+        <p aria-live="polite" className="font-num">
+          {filtering || query.trim()
+            ? `${matches.length} ${matches.length === 1 ? "course" : "courses"}${
+                matches.length > listed.length ? ` · showing first ${listed.length}` : ""
+              }`
+            : "Pick filters to browse your program, or search"}
+        </p>
+        {filtering && (
+          <button
+            type="button"
+            onClick={() => setFilters(EMPTY_COURSE_FILTERS)}
+            className="rounded font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      {selected && !listed.some((c) => c.id === selected.id) && (
+        <p className="mb-2 rounded-xl border border-accent/40 bg-accent-soft px-3.5 py-2.5 text-sm text-accent">
+          Selected: <span className="font-num">{selected.code}</span>{" "}
+          <span className="text-xs opacity-80">{selected.title}</span>
+        </p>
+      )}
+
       <div className="max-h-80 space-y-1 overflow-y-auto">
-        {filtered.map((c) => (
+        {listed.map((c) => (
           <button
             key={c.id}
             type="button"
+            aria-pressed={value === c.id}
             onClick={() => onChange(c.id)}
             className={`font-num flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
               value === c.id ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
             }`}
           >
-            <span>{c.code}</span>
+            <span className="shrink-0">{c.code}</span>
             <span className="truncate pl-3 text-xs opacity-80">{c.title}</span>
           </button>
         ))}
-        {filtered.length === 0 && <p className="text-sm text-text-muted">No courses match.</p>}
+        {listed.length === 0 && (
+          <p className="text-sm text-text-muted">
+            No courses match{filtering ? " these filters" : ""}.
+          </p>
+        )}
       </div>
     </div>
   );

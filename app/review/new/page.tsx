@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { ReviewWizard } from "@/components/review/review-wizard";
+import { buildMemberships } from "@/lib/review/course-filters";
 
 export const metadata: Metadata = { title: "Write a review" };
 
@@ -16,9 +17,22 @@ export default async function NewReviewPage({
 
   const { course: courseCode } = await searchParams;
 
-  const [courses, professors] = await Promise.all([
+  const [rawCourses, professors, disciplines, user] = await Promise.all([
     prisma.course.findMany({
-      select: { id: true, code: true, title: true },
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        yearLevel: true,
+        discipline: { select: { slug: true, isCombinedDegree: true } },
+        progressionSlots: {
+          select: {
+            yearLevel: true,
+            discipline: { select: { slug: true } },
+            overlayDiscipline: { select: { slug: true } },
+          },
+        },
+      },
       orderBy: { code: "asc" },
     }),
     prisma.professor.findMany({
@@ -30,7 +44,43 @@ export default async function NewReviewPage({
       },
       orderBy: { lastName: "asc" },
     }),
+    prisma.discipline.findMany({
+      select: { slug: true, code: true, name: true, isCombinedDegree: true },
+      orderBy: { name: "asc" },
+    }),
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { discipline: { select: { slug: true, isCombinedDegree: true } } },
+    }),
   ]);
+
+  const courses = rawCourses.map((c) => ({
+    id: c.id,
+    code: c.code,
+    title: c.title,
+    yearLevel: c.yearLevel,
+    memberships: buildMemberships(
+      {
+        yearLevel: c.yearLevel,
+        disciplineSlug: c.discipline?.slug ?? null,
+        disciplineIsCombined: c.discipline?.isCombinedDegree ?? false,
+      },
+      c.progressionSlots.map((s) => ({
+        yearLevel: s.yearLevel,
+        disciplineSlug: s.discipline.slug,
+        overlaySlug: s.overlayDiscipline?.slug ?? null,
+      })),
+    ),
+  }));
+
+  // Start the picker on the student's own program (from onboarding), so most
+  // people never have to touch the filters at all.
+  const ownDiscipline = user?.discipline;
+  const defaultFilters = {
+    discipline: ownDiscipline && !ownDiscipline.isCombinedDegree ? ownDiscipline.slug : "",
+    year: null,
+    doubleDegree: ownDiscipline?.isCombinedDegree ? ownDiscipline.slug : "",
+  };
 
   const initialCourseId = courseCode
     ? (courses.find((c) => c.code === decodeURIComponent(courseCode))?.id ?? null)
@@ -55,6 +105,8 @@ export default async function NewReviewPage({
           courseIds: p.courses.map((c) => c.courseId),
         }))}
         initialCourseId={initialCourseId}
+        disciplines={disciplines}
+        defaultFilters={defaultFilters}
       />
     </main>
   );
