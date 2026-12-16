@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { parseBrowseParams } from "@/lib/browse/params";
 import { getCourseRows, getProfessorRows } from "@/lib/browse/query";
@@ -14,6 +16,15 @@ export const metadata: Metadata = {
 
 export default async function BrowsePage({ searchParams }: PageProps<"/browse">) {
   const raw = await searchParams;
+
+  // A bare /browse starts on the signed-in student's own program (discipline
+  // plus double degree from their profile). Any filter in the URL wins, and
+  // clearing every filter lands on /browse?all, which skips this.
+  if (Object.keys(raw).length === 0) {
+    const programSlugs = await getProfileProgramSlugs();
+    if (programSlugs.length > 0) redirect(`/browse?discipline=${programSlugs.join(",")}`);
+  }
+
   const params = parseBrowseParams(raw);
 
   const disciplines = await prisma.discipline.findMany({
@@ -47,4 +58,14 @@ export default async function BrowsePage({ searchParams }: PageProps<"/browse">)
       </Suspense>
     </main>
   );
+}
+
+async function getProfileProgramSlugs(): Promise<string[]> {
+  const session = await auth();
+  if (!session?.user) return [];
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { discipline: { select: { slug: true } }, doubleDegree: { select: { slug: true } } },
+  });
+  return [...new Set([user?.discipline?.slug, user?.doubleDegree?.slug].filter((s): s is string => Boolean(s)))];
 }
