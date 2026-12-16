@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { parseProgramForm } from "@/lib/profile";
 import { recomputeCourseAggregates, recomputeProfessorAggregates } from "@/lib/ratings";
 
 export async function deleteMyReview(reviewId: string) {
@@ -30,13 +31,15 @@ export async function updateMyProfile(formData: FormData) {
   const session = await auth();
   if (!session?.user) redirect("/auth/signin");
 
-  const disciplineId = formData.get("disciplineId");
   const gradYear = formData.get("gradYear");
+  const disciplines = await prisma.discipline.findMany({ select: { id: true, isCombinedDegree: true } });
+  const { disciplineId, doubleDegreeId } = parseProgramForm(formData, disciplines);
 
   await prisma.user.update({
     where: { id: session.user.id },
     data: {
-      disciplineId: typeof disciplineId === "string" && disciplineId ? disciplineId : null,
+      disciplineId,
+      doubleDegreeId,
       gradYear: typeof gradYear === "string" && gradYear ? Number.parseInt(gradYear, 10) : null,
     },
   });

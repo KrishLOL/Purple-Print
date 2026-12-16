@@ -36,4 +36,36 @@ test.describe("profile save", () => {
 
     await context.close();
   });
+
+  test("a double degree saves next to the discipline and presets the review course picker", async ({ browser }) => {
+    const email = `${TEST_EMAIL_PREFIX}double-degree@uwo.ca`;
+    const context = await createAuthenticatedContext(browser, email);
+    const page = await context.newPage();
+
+    await page.goto("/me");
+    const ids = Object.fromEntries(
+      (await pool.query<{ id: string; slug: string }>(
+        `SELECT id, slug FROM "Discipline" WHERE slug IN ('electrical', 'aise')`,
+      )).rows.map((r) => [r.slug, r.id]),
+    );
+
+    // Double degrees have their own field, so they aren't offered as a discipline.
+    await expect(page.locator("#disciplineId option", { hasText: "Artificial Intelligence" })).toHaveCount(0);
+
+    await page.selectOption("#disciplineId", ids.electrical);
+    await page.selectOption("#doubleDegreeId", ids.aise);
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.getByText("Saved.")).toBeVisible({ timeout: 10000 });
+
+    const { rows } = await pool.query(`SELECT "disciplineId", "doubleDegreeId" FROM "User" WHERE email = $1`, [
+      email,
+    ]);
+    expect(rows[0]).toEqual({ disciplineId: ids.electrical, doubleDegreeId: ids.aise });
+
+    await page.goto("/review/new");
+    await expect(page.getByLabel("Discipline")).toHaveValue("electrical");
+    await expect(page.getByLabel("Double degree")).toHaveValue("aise");
+
+    await context.close();
+  });
 });

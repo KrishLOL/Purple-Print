@@ -15,7 +15,9 @@ export default async function OnboardingPage() {
   const session = await auth();
   if (!session?.user) redirect("/auth/signin");
 
-  const disciplines = await prisma.discipline.findMany({ orderBy: { name: "asc" } });
+  const allDisciplines = await prisma.discipline.findMany({ orderBy: { name: "asc" } });
+  const disciplines = allDisciplines.filter((d) => !d.isCombinedDegree);
+  const doubleDegrees = allDisciplines.filter((d) => d.isCombinedDegree);
 
   return (
     <main className="animate-fade-up mx-auto max-w-md flex-1 px-4 py-16 sm:px-8">
@@ -48,6 +50,24 @@ export default async function OnboardingPage() {
             </select>
           </div>
   
+          <div>
+            <label htmlFor="doubleDegreeId" className="mb-1.5 block text-xs font-medium text-text-muted">
+              Double degree <span className="font-normal">(if you&apos;re in one)</span>
+            </label>
+            <select
+              id="doubleDegreeId"
+              name="doubleDegreeId"
+              className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
+            >
+              <option value="">None</option>
+              {doubleDegrees.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div>
             <label htmlFor="gradYear" className="mb-1.5 block text-xs font-medium text-text-muted">
               Grad year

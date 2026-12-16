@@ -6,11 +6,15 @@ import { Button } from "@/components/ui/button";
 
 export function ProfileForm({
   disciplines,
+  doubleDegrees,
   currentDisciplineId,
+  currentDoubleDegreeId,
   currentGradYear,
 }: {
   disciplines: { id: string; name: string }[];
+  doubleDegrees: { id: string; name: string }[];
   currentDisciplineId: string | null;
+  currentDoubleDegreeId: string | null;
   currentGradYear: number | null;
 }) {
   const [isPending, startTransition] = useTransition();
@@ -39,6 +43,25 @@ export function ProfileForm({
         >
           <option value="">Prefer not to say</option>
           {disciplines.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="doubleDegreeId" className="mb-1.5 block text-xs font-medium text-text-muted">
+          Double degree
+        </label>
+        <select
+          id="doubleDegreeId"
+          name="doubleDegreeId"
+          defaultValue={currentDoubleDegreeId ?? ""}
+          onChange={() => setSaved(false)}
+          className="border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
+        >
+          <option value="">None</option>
+          {doubleDegrees.map((d) => (
             <option key={d.id} value={d.id}>
               {d.name}
             </option>
