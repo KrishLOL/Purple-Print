@@ -31,6 +31,12 @@ export const PROFESSOR_RATING_SORT_KEYS: ProfessorSortKey[] = ["clarity", "helpf
 export const DEFAULT_COURSE_SORT: CourseSortKey = "code";
 export const DEFAULT_PROFESSOR_SORT: ProfessorSortKey = "lastName";
 
+/**
+ * Marks a deliberately unfiltered /browse, so a signed-in student who clears
+ * every filter isn't sent back to their profile's program (see app/browse/page.tsx).
+ */
+export const SHOW_ALL_PARAM = "all";
+
 const csv = <T extends z.ZodTypeAny>(item: T) =>
   z.preprocess((val) => {
     if (typeof val !== "string" || val.trim() === "") return [];
@@ -108,5 +114,5 @@ export function browseParamsToSearchString(params: BrowseParams): string {
   if (params.dir !== DEFAULTS.dir) search.set("dir", params.dir);
 
   const str = search.toString();
-  return str ? `?${str}` : "";
+  return str ? `?${str}` : `?${SHOW_ALL_PARAM}`;
 }

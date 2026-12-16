@@ -59,7 +59,7 @@ export default async function Home() {
           id="disciplines-heading"
           eyebrow="Browse"
           title="Find your discipline"
-          action={{ href: "/browse", label: "See all courses" }}
+          action={{ href: "/browse?all", label: "See all courses" }}
         />
         <DisciplineTabs
           coreDisciplines={coreDisciplines}
