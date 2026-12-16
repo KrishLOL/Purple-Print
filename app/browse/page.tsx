@@ -18,7 +18,7 @@ export default async function BrowsePage({ searchParams }: PageProps<"/browse">)
 
   const disciplines = await prisma.discipline.findMany({
     orderBy: { name: "asc" },
-    select: { slug: true, name: true, colorAccent: true, glyphKey: true },
+    select: { slug: true, name: true, colorAccent: true, glyphKey: true, isCombinedDegree: true },
   });
 
   const [courseRows, professorRows] = await Promise.all([

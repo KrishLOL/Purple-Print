@@ -10,6 +10,7 @@ type DisciplineOption = {
   name: string;
   colorAccent: string;
   glyphKey: string;
+  isCombinedDegree: boolean;
 };
 
 const YEAR_LEVELS = [1, 2, 3, 4] as const;
@@ -46,6 +47,66 @@ function chipClass(active: boolean) {
       ? "border-accent bg-accent-soft text-accent"
       : "border-border text-text-muted hover:border-accent hover:text-text"
   }`;
+}
+
+/**
+ * One full-width row per discipline: names are long ("Mechatronic Systems
+ * Engineering"), so wrapped chips came out ragged. Selected rows use the
+ * site accent like every other chip; the discipline's own colour stays on
+ * its glyph so it can't clash with the theme or drown the label.
+ */
+function DisciplineList({
+  disciplines,
+  selected,
+  onToggle,
+}: {
+  disciplines: DisciplineOption[];
+  selected: string[];
+  onToggle: (slug: string) => void;
+}) {
+  return (
+    <ul className="space-y-1.5">
+      {disciplines.map((d) => {
+        const active = selected.includes(d.slug);
+        return (
+          <li key={d.slug}>
+            <button
+              type="button"
+              aria-pressed={active}
+              onClick={() => onToggle(d.slug)}
+              className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[13px] font-medium leading-snug transition-all active:scale-[0.98] ${
+                active
+                  ? "border-accent/70 bg-accent-soft text-text"
+                  : "border-border text-text-muted hover:border-border-strong hover:text-text"
+              }`}
+            >
+              <span
+                aria-hidden
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
+                style={{
+                  color: d.colorAccent,
+                  background: `color-mix(in oklab, ${d.colorAccent} ${active ? 18 : 10}%, transparent)`,
+                }}
+              >
+                <DisciplineGlyph glyphKey={d.glyphKey} className="h-3.5 w-3.5" />
+              </span>
+              <span className="min-w-0 flex-1">{d.name}</span>
+              <span
+                aria-hidden
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-opacity ${
+                  active ? "bg-accent text-accent-contrast opacity-100" : "opacity-0"
+                }`}
+              >
+                <svg viewBox="0 0 16 16" fill="none" className="h-2.5 w-2.5">
+                  <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[] }) {
@@ -143,24 +204,17 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
       <div id="browse-filter-panel" className={`${filtersOpen ? "block" : "hidden"} space-y-5 lg:block`}>
       <div>
         <p className="mb-1.5 text-xs font-medium text-text-muted">Discipline</p>
-        <div className="flex flex-wrap gap-2">
-          {disciplines.map((d) => {
-            const active = params.discipline.includes(d.slug);
-            return (
-              <button
-                key={d.slug}
-                type="button"
-                aria-pressed={active}
-                onClick={() => toggleDiscipline(d.slug)}
-                className={chipClass(active)}
-                style={active ? { borderColor: d.colorAccent, background: d.colorAccent } : undefined}
-              >
-                <DisciplineGlyph glyphKey={d.glyphKey} className="h-3.5 w-3.5" />
-                {d.name}
-              </button>
-            );
-          })}
-        </div>
+        <DisciplineList
+          disciplines={disciplines.filter((d) => !d.isCombinedDegree)}
+          selected={params.discipline}
+          onToggle={toggleDiscipline}
+        />
+        <p className="mt-4 mb-1.5 text-xs font-medium text-text-muted">Double degree</p>
+        <DisciplineList
+          disciplines={disciplines.filter((d) => d.isCombinedDegree)}
+          selected={params.discipline}
+          onToggle={toggleDiscipline}
+        />
       </div>
 
       {params.tab === "courses" && (
