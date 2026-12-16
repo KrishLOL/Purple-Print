@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { CornerCard } from "@/components/ui/corner-card";
 import { Button } from "@/components/ui/button";
 import { SegmentedBar } from "@/components/ui/segmented-bar";
@@ -8,19 +7,21 @@ import { BarHistogram } from "@/components/ui/bar-histogram";
 import { DisciplineBadge } from "@/components/discipline-badge";
 import { GLYPHS } from "@/components/glyphs";
 import { AnimatedNumber } from "@/components/ui/animated-number";
+import { Logo, LogoMark } from "@/components/brand/logo";
 
 export const metadata: Metadata = {
   title: "Styleguide",
 };
 
 const PALETTE: Array<{ name: string; varName: string; note: string }> = [
-  { name: "Ink", varName: "--ink", note: "page background (dark)" },
-  { name: "Paper", varName: "--paper", note: "page background (light)" },
-  { name: "Graphite", varName: "--graphite", note: "card surface (dark)" },
-  { name: "Rule", varName: "--rule", note: "hairline grid / borders" },
-  { name: "Purple", varName: "--purple", note: "Western purple — accents only" },
-  { name: "Purple Lit", varName: "--purple-lit", note: "readable purple on dark" },
-  { name: "Signal", varName: "--signal", note: "highlight / active state" },
+  { name: "Background", varName: "--bg", note: "page background" },
+  { name: "Surface", varName: "--surface", note: "cards and inputs" },
+  { name: "Surface raised", varName: "--surface-raised", note: "tracks, stat chips, table header" },
+  { name: "Border", varName: "--border", note: "hairlines and card edges" },
+  { name: "Text muted", varName: "--text-muted", note: "secondary copy (AA on bg)" },
+  { name: "Accent", varName: "--accent", note: "links, primary actions, focus ring" },
+  { name: "Accent soft", varName: "--accent-soft", note: "selected chips, icon wells" },
+  { name: "Western purple", varName: "--purple", note: "brand anchor, gradients only" },
   { name: "Good", varName: "--good", note: "positive signal" },
   { name: "Warn", varName: "--warn", note: "caution signal" },
   { name: "Bad", varName: "--bad", note: "negative signal" },
@@ -29,7 +30,7 @@ const PALETTE: Array<{ name: string; varName: string; note: string }> = [
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-border py-10">
-      <h2 className="mb-6 text-xs uppercase tracking-[0.2em] text-text-muted">{title}</h2>
+      <h2 className="eyebrow mb-6">{title}</h2>
       {children}
     </section>
   );
@@ -37,21 +38,29 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function StyleguidePage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-24 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-4xl px-4 pb-24 sm:px-8">
       <header className="flex items-center justify-between border-b border-border py-8">
         <div>
-          <p className="font-num text-xs uppercase tracking-[0.2em] text-text-muted">
+          <p className="eyebrow">
             Purpleprint
           </p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">Styleguide</h1>
+          <h1 className="text-3xl font-semibold sm:text-4xl">Styleguide</h1>
         </div>
-        <ThemeToggle />
       </header>
+
+      <Section title="Logo">
+        <div className="flex flex-wrap items-center gap-8">
+          <Logo />
+          <LogoMark className="h-16 w-16" />
+          <LogoMark className="h-8 w-8" />
+          <LogoMark className="h-4 w-4" />
+        </div>
+      </Section>
 
       <Section title="Palette">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {PALETTE.map((c) => (
-            <div key={c.varName} className="border border-border">
+            <div key={c.varName} className="card overflow-hidden">
               <div className="h-16 w-full" style={{ background: `var(${c.varName})` }} />
               <div className="p-3">
                 <p className="text-sm">{c.name}</p>
@@ -94,7 +103,7 @@ export default function StyleguidePage() {
       <Section title="Corner-bracket card">
         <div className="grid gap-4 sm:grid-cols-2">
           <CornerCard>
-            <p className="font-num text-xs uppercase tracking-wider text-text-muted">
+            <p className="font-num text-xs font-medium text-accent">
               ES 1036A/B
             </p>
             <h3 className="mt-1 text-lg font-semibold">
@@ -131,13 +140,13 @@ export default function StyleguidePage() {
       <Section title="Animated number">
         <dl className="font-num flex gap-10">
           <div>
-            <dt className="text-xs uppercase tracking-wider text-text-muted">Courses</dt>
+            <dt className="text-xs font-medium text-text-muted">Courses</dt>
             <dd className="text-2xl font-semibold">
               <AnimatedNumber value={98} />
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-text-muted">Reviews</dt>
+            <dt className="text-xs font-medium text-text-muted">Reviews</dt>
             <dd className="text-2xl font-semibold">
               <AnimatedNumber value={145} />
             </dd>

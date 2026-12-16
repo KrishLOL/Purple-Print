@@ -28,7 +28,7 @@ export default async function EditReviewPage({
   const updateWithId = updateMyReview.bind(null, review.id);
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-2xl px-4 py-10 sm:px-8 sm:py-14">
       <h1 className="mb-1 text-2xl font-semibold">Edit review</h1>
       <p className="mb-6 font-num text-sm text-text-muted">{review.course.code}</p>
 
@@ -43,7 +43,7 @@ export default async function EditReviewPage({
       ) : (
         <form action={updateWithId} className="space-y-4">
           <div>
-            <label htmlFor="body" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+            <label htmlFor="body" className="mb-1.5 block text-xs font-medium text-text-muted">
               Review
             </label>
             <textarea
@@ -54,13 +54,13 @@ export default async function EditReviewPage({
               minLength={30}
               maxLength={2000}
               required
-              className="w-full border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+              className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label htmlFor="useful" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+              <label htmlFor="useful" className="mb-1.5 block text-xs font-medium text-text-muted">
                 Useful (1-5)
               </label>
               <input
@@ -71,11 +71,11 @@ export default async function EditReviewPage({
                 max={5}
                 defaultValue={review.useful}
                 required
-                className="w-full border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+                className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="easy" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+              <label htmlFor="easy" className="mb-1.5 block text-xs font-medium text-text-muted">
                 Easy (1-5)
               </label>
               <input
@@ -86,11 +86,11 @@ export default async function EditReviewPage({
                 max={5}
                 defaultValue={review.easy}
                 required
-                className="w-full border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+                className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="workloadHours" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+              <label htmlFor="workloadHours" className="mb-1.5 block text-xs font-medium text-text-muted">
                 Workload (h/wk)
               </label>
               <input
@@ -101,17 +101,17 @@ export default async function EditReviewPage({
                 max={80}
                 defaultValue={review.workloadHours}
                 required
-                className="w-full border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+                className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Liked</p>
+            <p className="mb-1.5 text-xs font-medium text-text-muted">Liked</p>
             <select
               name="liked"
               defaultValue={String(review.liked)}
-              className="w-full border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+              className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
             >
               <option value="true">Yes</option>
               <option value="false">No</option>

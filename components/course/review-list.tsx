@@ -51,7 +51,7 @@ export function CourseReviewList({
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-xs uppercase tracking-wider text-text-muted">
+        <label className="flex items-center gap-2 text-xs font-medium text-text-muted">
           Sort
           <select
             value={sort}
@@ -67,7 +67,7 @@ export function CourseReviewList({
         </label>
 
         {professorOptions.length > 0 && (
-          <label className="flex items-center gap-2 text-xs uppercase tracking-wider text-text-muted">
+          <label className="flex items-center gap-2 text-xs font-medium text-text-muted">
             Professor
             <select
               value={professorFilter}
@@ -84,7 +84,7 @@ export function CourseReviewList({
           </label>
         )}
 
-        <label className="flex items-center gap-2 text-xs uppercase tracking-wider text-text-muted">
+        <label className="flex items-center gap-2 text-xs font-medium text-text-muted">
           Term
           <select
             value={termFilter}
@@ -104,7 +104,7 @@ export function CourseReviewList({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="border border-border bg-surface p-6 text-center text-sm text-text-muted">
+        <p className="card p-6 text-center text-sm text-text-muted">
           No reviews match these filters.
         </p>
       ) : (

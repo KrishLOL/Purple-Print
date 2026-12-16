@@ -44,7 +44,7 @@ export function VerifyCodeForm() {
         <button
           type="submit"
           disabled={isPending || code.length !== 6}
-          className="font-num w-full bg-accent px-4 py-2.5 text-xs uppercase tracking-wider text-accent-contrast transition-colors hover:opacity-90 disabled:opacity-50"
+          className="btn btn-primary w-full"
         >
           {isPending ? "Checking…" : "Confirm sign-in"}
         </button>
@@ -56,7 +56,7 @@ export function VerifyCodeForm() {
           startTransition(() => resendSignInCode());
         }}
         disabled={isPending || resent}
-        className="mt-4 text-xs text-accent underline underline-offset-4 disabled:opacity-50"
+        className="mt-4 text-xs text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent disabled:opacity-50"
       >
         {resent ? "New code sent" : "Didn't get it? Send a new code"}
       </button>

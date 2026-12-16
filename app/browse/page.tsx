@@ -27,10 +27,10 @@ export default async function BrowsePage({ searchParams }: PageProps<"/browse">)
   ]);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold sm:text-3xl">Browse</h1>
-        <p className="mt-1 text-sm text-text-muted">
+    <main className="animate-fade-up mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
+      <header className="mb-8">
+        <h1 className="text-3xl font-semibold sm:text-4xl">Browse</h1>
+        <p className="mt-2 text-[0.95rem] text-text-muted">
           Filter and sort every course and professor on the site.
         </p>
       </header>

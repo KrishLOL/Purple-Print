@@ -23,7 +23,7 @@ export function SegmentedBar({
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
-        <span className="text-xs uppercase tracking-wider text-text-muted">{label}</span>
+        <span className="text-xs font-medium text-text-muted">{label}</span>
         <span className="font-num text-sm text-text">
           {percent == null ? "—" : `${Math.round(percent)}%`}
         </span>

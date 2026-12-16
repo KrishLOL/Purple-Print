@@ -20,7 +20,7 @@ export default async function ModerationPage() {
   if (!session?.user) redirect("/auth/signin");
   if (session.user.role === "STUDENT") {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-8">
+      <main className="animate-fade-up mx-auto max-w-2xl px-4 py-16 text-center sm:px-8">
         <h1 className="text-2xl font-semibold text-bad">Not authorized</h1>
         <p className="mt-2 text-sm text-text-muted">This page is for moderators and admins only.</p>
       </main>
@@ -56,12 +56,12 @@ export default async function ModerationPage() {
   ]);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
       <h1 className="mb-1 text-2xl font-semibold">Moderation</h1>
       <p className="mb-8 text-sm text-text-muted">Signed in as {session.user.email} ({session.user.role})</p>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Pending / reported reviews ({pendingReviews.length})
         </h2>
         {pendingReviews.length === 0 ? (
@@ -69,7 +69,7 @@ export default async function ModerationPage() {
         ) : (
           <div className="space-y-4">
             {pendingReviews.map((r) => (
-              <div key={r.id} className="border border-border bg-surface p-4">
+              <div key={r.id} className="card p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-num text-sm">
@@ -100,7 +100,7 @@ export default async function ModerationPage() {
                 <p className="mt-3 text-sm text-text">{r.body}</p>
                 {r.reports.length > 0 && (
                   <div className="mt-3 border-t border-border pt-3">
-                    <p className="mb-1 text-xs uppercase tracking-wider text-text-muted">
+                    <p className="mb-1 text-xs font-medium text-text-muted">
                       Reports ({r.reports.length})
                     </p>
                     <ul className="space-y-1 text-xs text-text-muted">
@@ -120,7 +120,7 @@ export default async function ModerationPage() {
       </section>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Professor suggestions ({professorSuggestions.length})
         </h2>
         {professorSuggestions.length === 0 ? (
@@ -132,7 +132,7 @@ export default async function ModerationPage() {
             {professorSuggestions.map((s) => {
               const { firstName, lastName } = splitDisplayName(s.displayName);
               return (
-                <div key={s.id} className="border border-border bg-surface p-4">
+                <div key={s.id} className="card p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-num text-sm">
@@ -182,7 +182,7 @@ export default async function ModerationPage() {
                     <button
                       type="submit"
                       aria-label={`Create & link "${s.displayName}"`}
-                      className="font-num border border-good px-2.5 py-1.5 text-xs uppercase tracking-wider text-good hover:bg-good hover:text-ink"
+                      className="inline-flex min-h-8 items-center rounded-full border border-good/50 px-3 py-1 text-xs font-medium text-good hover:bg-good hover:text-ink"
                     >
                       Create &amp; link
                     </button>
@@ -195,7 +195,7 @@ export default async function ModerationPage() {
       </section>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Banned users ({bannedUsers.length})
         </h2>
         {bannedUsers.length === 0 ? (
@@ -203,7 +203,7 @@ export default async function ModerationPage() {
         ) : (
           <ul className="space-y-2">
             {bannedUsers.map((u) => (
-              <li key={u.id} className="flex items-center justify-between border border-border bg-surface px-3 py-2">
+              <li key={u.id} className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
                 <span className="font-num text-sm">{u.email}</span>
                 <ModActionButton label="Unban" action={unbanUser.bind(null, u.id)} />
               </li>
@@ -213,7 +213,7 @@ export default async function ModerationPage() {
       </section>
 
       <section className="py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">Recent mod actions</h2>
+        <h2 className="mb-4 text-lg font-semibold">Recent mod actions</h2>
         {recentLogs.length === 0 ? (
           <p className="text-sm text-text-muted">No actions logged yet.</p>
         ) : (

@@ -16,7 +16,7 @@ function MetricRow({
 }) {
   return (
     <tr className="border-t border-border">
-      <th scope="row" className="p-3 text-left text-xs uppercase tracking-wider text-text-muted">
+      <th scope="row" className="p-3 text-left text-xs font-medium text-text-muted">
         {label}
       </th>
       {values.map((v, i) => {
@@ -54,13 +54,13 @@ export function CourseCompareTable({ courses }: { courses: CompareCourseRow[] })
       <table className="w-full min-w-[560px] border-collapse">
         <thead>
           <tr>
-            <th scope="col" className="p-3 text-left text-xs uppercase tracking-wider text-text-muted">
+            <th scope="col" className="p-3 text-left text-xs font-medium text-text-muted">
               &nbsp;
             </th>
             {courses.map((c) => (
               <th key={c.id} scope="col" className="p-3 text-left">
                 <Link href={`/course/${encodeURIComponent(c.code)}`} className="hover:text-accent">
-                  <p className="font-num text-xs uppercase tracking-wider text-text-muted">{c.code}</p>
+                  <p className="font-num text-xs font-medium text-accent">{c.code}</p>
                   <p className="text-sm font-semibold">{c.title}</p>
                 </Link>
               </th>
@@ -69,7 +69,7 @@ export function CourseCompareTable({ courses }: { courses: CompareCourseRow[] })
         </thead>
         <tbody>
           <tr className="border-t border-border">
-            <th scope="row" className="p-3 text-left text-xs uppercase tracking-wider text-text-muted">
+            <th scope="row" className="p-3 text-left text-xs font-medium text-text-muted">
               Reviews
             </th>
             {courses.map((c) => (
@@ -100,7 +100,7 @@ export function ProfessorCompareTable({ professors }: { professors: CompareProfe
       <table className="w-full min-w-[560px] border-collapse">
         <thead>
           <tr>
-            <th scope="col" className="p-3 text-left text-xs uppercase tracking-wider text-text-muted">
+            <th scope="col" className="p-3 text-left text-xs font-medium text-text-muted">
               &nbsp;
             </th>
             {professors.map((p) => (
@@ -116,7 +116,7 @@ export function ProfessorCompareTable({ professors }: { professors: CompareProfe
         </thead>
         <tbody>
           <tr className="border-t border-border">
-            <th scope="row" className="p-3 text-left text-xs uppercase tracking-wider text-text-muted">
+            <th scope="row" className="p-3 text-left text-xs font-medium text-text-muted">
               Reviews
             </th>
             {professors.map((p) => (

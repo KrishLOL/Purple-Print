@@ -39,12 +39,12 @@ export default async function ProfessorPage({
   );
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
       <header className="border-b border-border pb-6">
-        <p className="font-num text-sm uppercase tracking-[0.2em] text-text-muted">
+        <p className="eyebrow">
           {professor.title}
         </p>
-        <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">
+        <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">
           {professor.firstName} {professor.lastName}
         </h1>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -56,7 +56,7 @@ export default async function ProfessorPage({
             />
           )}
           {professor.hasResponded && (
-            <span className="font-num border border-good px-2.5 py-1 text-xs uppercase tracking-wider text-good">
+            <span className="chip font-num border-good/40 text-good">
               Professor has responded
             </span>
           )}
@@ -64,7 +64,7 @@ export default async function ProfessorPage({
         <div className="mt-4 flex flex-wrap gap-4 text-xs">
           <a
             href={`mailto:purpleprint.app@gmail.com?subject=${correctionSubject}`}
-            className="text-accent underline underline-offset-4"
+            className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
           >
             Request a correction
           </a>
@@ -77,7 +77,7 @@ export default async function ProfessorPage({
         </div>
       </header>
 
-      <section className="flex flex-wrap justify-center gap-8 border-b border-border py-8">
+      <section className="card mt-8 flex justify-center gap-2 bg-gradient-to-b from-surface to-bg-elevated px-3 py-7 sm:gap-12 sm:px-4 sm:py-8">
         <MetricDial label="Clarity" value={clarity} sampleSize={professor.reviewCount} tone="accent" />
         <MetricDial label="Helpfulness" value={helpfulness} sampleSize={professor.reviewCount} tone="good" />
         <MetricDial label="Would retake" value={retake} sampleSize={professor.reviewCount} tone="warn" />
@@ -85,12 +85,12 @@ export default async function ProfessorPage({
 
       {coursesTaught.length > 0 && (
         <section className="border-b border-border py-8">
-          <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">Courses taught</h2>
+          <h2 className="mb-4 text-lg font-semibold">Courses taught</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {coursesTaught.map((c) => (
               <Link key={c.code} href={`/course/${encodeURIComponent(c.code)}`}>
-                <CornerCard className="h-full transition-colors hover:border-accent">
-                  <p className="font-num text-xs uppercase tracking-wider text-text-muted">{c.code}</p>
+                <CornerCard className="card-interactive h-full">
+                  <p className="font-num text-xs font-medium text-accent">{c.code}</p>
                   <p className="text-sm font-semibold">{c.title}</p>
                   <dl className="font-num mt-3 grid grid-cols-3 gap-2 text-xs">
                     <div>
@@ -114,11 +114,11 @@ export default async function ProfessorPage({
       )}
 
       <section className="py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Reviews, by course
         </h2>
         {coursesTaught.every((c) => c.reviews.length === 0) ? (
-          <p className="border border-border bg-surface p-6 text-center text-sm text-text-muted">
+          <p className="card p-6 text-center text-sm text-text-muted">
             No reviews yet.
           </p>
         ) : (

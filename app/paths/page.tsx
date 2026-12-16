@@ -83,12 +83,13 @@ export default async function PathsPage({ searchParams }: PageProps<"/paths">) {
   });
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-      <h1 className="mb-1 text-2xl font-semibold">Prerequisite Paths</h1>
-      <p className="mb-6 max-w-2xl text-sm text-text-muted">
+    <main className="animate-fade-up mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
+      <h1 className="mb-2 text-3xl font-semibold sm:text-4xl">Prerequisite Paths</h1>
+      <p className="mb-8 max-w-2xl text-[0.95rem] leading-relaxed text-text-muted">
         How a discipline&rsquo;s courses build on each other, drawn from the same prerequisite
         text shown on every course page. Only prerequisites that resolve to a real course in the
-        catalog are drawn — click any course for its full prerequisite text.
+        catalog are drawn. Click any course to pin its whole path: everything it needs first and
+        everything it leads to, pulled together in one view.
       </p>
       <PrereqGraphView disciplines={orderedDisciplines} selectedSlug={selectedSlug} nodes={nodes} edges={edges} />
     </main>

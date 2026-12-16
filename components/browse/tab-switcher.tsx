@@ -12,7 +12,7 @@ export function TabSwitcher() {
   const { params, updateParams } = useBrowseParams();
 
   return (
-    <div className="font-num flex border border-border text-xs uppercase tracking-wider" role="tablist">
+    <div className="segmented max-w-full overflow-x-auto" role="tablist">
       {TABS.map((tab) => {
         const active = params.tab === tab.value;
         return (
@@ -28,9 +28,7 @@ export function TabSwitcher() {
                 dir: "asc",
               })
             }
-            className={`px-4 py-2 transition-colors ${
-              active ? "bg-accent text-accent-contrast" : "text-text-muted hover:text-text"
-            }`}
+            className="shrink-0 whitespace-nowrap"
           >
             {tab.label}
           </button>

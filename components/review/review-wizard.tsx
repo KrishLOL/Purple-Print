@@ -203,16 +203,38 @@ export function ReviewWizard({
 
   return (
     <div>
-      <ol className="font-num mb-6 flex flex-wrap gap-2 text-xs uppercase tracking-wider">
-        {STEPS.map((label, i) => (
-          <li
-            key={label}
-            className={`border px-2 py-1 ${i === step ? "border-accent text-accent" : "border-border text-text-muted"}`}
-          >
-            {i + 1}. {label}
-          </li>
-        ))}
-      </ol>
+      <div className="mb-8">
+        <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-surface-raised" aria-hidden>
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-purple to-accent transition-[width] duration-500 ease-[var(--ease-out)]"
+            style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+          />
+        </div>
+        <ol className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
+          {STEPS.map((label, i) => (
+            <li
+              key={label}
+              aria-current={i === step ? "step" : undefined}
+              className={`flex items-center gap-1.5 ${
+                i === step ? "text-text" : i < step ? "text-accent" : "text-text-muted"
+              }`}
+            >
+              <span
+                className={`font-num inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] transition-colors ${
+                  i === step
+                    ? "bg-accent text-accent-contrast"
+                    : i < step
+                      ? "bg-accent-soft text-accent"
+                      : "border border-border"
+                }`}
+              >
+                {i < step ? "✓" : i + 1}
+              </span>
+              {label}
+            </li>
+          ))}
+        </ol>
+      </div>
 
       {step === 0 && (
         <CourseStep courses={courses} value={draft.courseId} onChange={(id) => update("courseId", id)} />
@@ -285,7 +307,7 @@ export function ReviewWizard({
       )}
 
       {submitError && (
-        <p className="mt-4 border border-bad px-3 py-2 text-sm text-bad">{submitError}</p>
+        <p role="alert" className="mt-4 rounded-xl border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-bad">{submitError}</p>
       )}
 
       <div className="mt-8 flex justify-between">
@@ -337,7 +359,7 @@ function CourseStep({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search by code or title"
-        className="mb-3 w-full border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+        className="mb-3 w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
       />
       <div className="max-h-80 space-y-1 overflow-y-auto">
         {filtered.map((c) => (
@@ -345,8 +367,8 @@ function CourseStep({
             key={c.id}
             type="button"
             onClick={() => onChange(c.id)}
-            className={`font-num flex w-full items-center justify-between border px-3 py-2 text-left text-sm ${
-              value === c.id ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+            className={`font-num flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+              value === c.id ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
             }`}
           >
             <span>{c.code}</span>
@@ -389,9 +411,9 @@ function ProfessorStep({
             key={p.id}
             type="button"
             onClick={() => onChange(p.id)}
-            className={`flex w-full border px-3 py-2 text-left text-sm ${
+            className={`flex w-full rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
               !noProfessor && !otherProfessor && value === p.id
-                ? "border-accent bg-accent text-accent-contrast"
+                ? "border-accent bg-accent-soft text-accent"
                 : "border-border hover:border-accent"
             }`}
           >
@@ -401,8 +423,8 @@ function ProfessorStep({
         <button
           type="button"
           onClick={() => onOtherProfessor(true)}
-          className={`w-full border px-3 py-2 text-left text-sm ${
-            otherProfessor ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+          className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+            otherProfessor ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
           }`}
         >
           Other — not listed
@@ -414,14 +436,14 @@ function ProfessorStep({
             onChange={(e) => onOtherProfessorName(e.target.value)}
             placeholder="Professor's name"
             maxLength={80}
-            className="w-full border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+            className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
           />
         )}
         <button
           type="button"
           onClick={() => onNoProfessor(true)}
-          className={`w-full border px-3 py-2 text-left text-sm ${
-            noProfessor ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+          className={`w-full rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+            noProfessor ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
           }`}
         >
           No professor / can&rsquo;t remember
@@ -454,30 +476,30 @@ function TermStep({
   return (
     <div>
       <h2 className="mb-3 text-lg font-semibold">When did you take it?</h2>
-      <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Term</p>
+      <p className="mb-1.5 text-xs font-medium text-text-muted">Term</p>
       <div className="mb-4 flex gap-2">
         {TERM_VALUES.map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => onTerm(t)}
-            className={`font-num border px-3 py-1.5 text-xs uppercase tracking-wider ${
-              term === t ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+            className={`min-h-9 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all active:scale-95 ${
+              term === t ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
             }`}
           >
             {TERM_LABELS[t]}
           </button>
         ))}
       </div>
-      <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Year</p>
+      <p className="mb-1.5 text-xs font-medium text-text-muted">Year</p>
       <div className="flex flex-wrap gap-2">
         {years.map((y) => (
           <button
             key={y}
             type="button"
             onClick={() => onYear(y)}
-            className={`font-num border px-3 py-1.5 text-xs ${
-              year === y ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+            className={`font-num min-h-9 rounded-full border px-3.5 py-1.5 text-xs transition-all active:scale-95 ${
+              year === y ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
             }`}
           >
             {y}
@@ -500,7 +522,7 @@ function RatingSlider({
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between">
-        <label className="text-xs uppercase tracking-wider text-text-muted">{label}</label>
+        <label className="text-xs font-medium text-text-muted">{label}</label>
         <span className="font-num text-sm">{value}/5</span>
       </div>
       <input
@@ -527,19 +549,19 @@ function YesNo({
 }) {
   return (
     <div>
-      <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">{label}</p>
+      <p className="mb-1.5 text-xs font-medium text-text-muted">{label}</p>
       <div className="flex gap-2">
         <button
           type="button"
           onClick={() => onChange(true)}
-          className={`border px-4 py-1.5 text-sm ${value === true ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"}`}
+          className={`min-h-10 rounded-full border px-5 py-1.5 text-sm font-medium transition-all active:scale-95 ${value === true ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"}`}
         >
           Yes
         </button>
         <button
           type="button"
           onClick={() => onChange(false)}
-          className={`border px-4 py-1.5 text-sm ${value === false ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"}`}
+          className={`min-h-10 rounded-full border px-5 py-1.5 text-sm font-medium transition-all active:scale-95 ${value === false ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"}`}
         >
           No
         </button>
@@ -565,7 +587,7 @@ function RatingsStep({
       <YesNo label="Would you recommend / did you like it?" value={draft.liked} onChange={(v) => update("liked", v)} />
       <div>
         <div className="mb-1 flex items-baseline justify-between">
-          <label className="text-xs uppercase tracking-wider text-text-muted">Workload (hrs/week)</label>
+          <label className="text-xs font-medium text-text-muted">Workload (hrs/week)</label>
           <span className="font-num text-sm">{draft.workloadHours}h</span>
         </div>
         <input
@@ -581,7 +603,7 @@ function RatingsStep({
 
       {hasProfessor && (
         <div className="space-y-5 border-t border-border pt-5">
-          <p className="text-xs uppercase tracking-wider text-text-muted">About the professor</p>
+          <p className="text-xs font-medium text-text-muted">About the professor</p>
           <RatingSlider label="Clarity" value={draft.clarity} onChange={(v) => update("clarity", v)} />
           <RatingSlider label="Helpfulness" value={draft.helpfulness} onChange={(v) => update("helpfulness", v)} />
           <YesNo label="Would you take them again?" value={draft.wouldRetake} onChange={(v) => update("wouldRetake", v)} />
@@ -612,7 +634,7 @@ function WriteStep({
         onChange={(e) => onBody(e.target.value)}
         rows={8}
         placeholder="What should someone picking this course know? (30-2000 characters)"
-        className="w-full border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+        className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
       />
       <div className="mt-1 flex items-center justify-between">
         <span className={`font-num text-xs ${body.length < 30 || body.length > 2000 ? "text-bad" : "text-text-muted"}`}>
@@ -620,21 +642,21 @@ function WriteStep({
         </span>
       </div>
       {otherProfessorMentioned && (
-        <p className="mt-2 border border-warn px-3 py-2 text-xs text-warn">
+        <p className="mt-2 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-xs text-warn">
           This mentions &ldquo;{otherProfessorMentioned}&rdquo;, who isn&rsquo;t the professor you selected. Double-check
           you&rsquo;re reviewing the right person.
         </p>
       )}
 
-      <p className="mt-5 mb-1.5 text-xs uppercase tracking-wider text-text-muted">Grade received</p>
+      <p className="mt-5 mb-1.5 text-xs font-medium text-text-muted">Grade received</p>
       <div className="flex flex-wrap gap-2">
         {GRADE_VALUES.map((g) => (
           <button
             key={g}
             type="button"
             onClick={() => onGrade(g)}
-            className={`font-num border px-3 py-1.5 text-xs ${
-              grade === g ? "border-accent bg-accent text-accent-contrast" : "border-border hover:border-accent"
+            className={`font-num min-h-9 rounded-full border px-3.5 py-1.5 text-xs transition-all active:scale-95 ${
+              grade === g ? "border-accent bg-accent-soft text-accent" : "border-border hover:border-accent"
             }`}
           >
             {GRADE_LABELS[g]}
