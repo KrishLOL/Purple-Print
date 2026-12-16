@@ -27,7 +27,13 @@ export async function getCourseDetail(code: string) {
 
   const reviews = await prisma.review.findMany({
     where: { courseId: course.id, status: "PUBLISHED" },
-    include: { user: { include: { discipline: true } }, professor: true },
+    include: {
+      // Only what the anonymous author label needs. Selecting the whole User row
+      // would also pull emails into the page and break it whenever the live
+      // database is missing a newly added User column.
+      user: { select: { gradYear: true, discipline: { select: { name: true } } } },
+      professor: true,
+    },
     orderBy: { createdAt: "desc" },
   });
 
