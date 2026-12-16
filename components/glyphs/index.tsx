@@ -44,11 +44,12 @@ export function TrussGlyph(props: GlyphProps) {
   );
 }
 
-/** Electrical Engineering — a signal wave. */
-export function WaveGlyph(props: GlyphProps) {
+/** Electrical Engineering — a lightning bolt. Registered under the "wave" key
+ *  because that is the glyphKey stored on the discipline row. */
+export function BoltGlyph(props: GlyphProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M2 12c1.5 0 1.5-6 3-6s1.5 12 3 12 1.5-12 3-12 1.5 12 3 12 1.5-6 3-6 1.5-6 3-6" />
+      <path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z" />
     </svg>
   );
 }
@@ -75,12 +76,13 @@ export function NodeGraphGlyph(props: GlyphProps) {
   );
 }
 
-/** Mechanical Engineering — a gear. */
+/** Mechanical Engineering — a toothed gear (teeth drawn as one outline so it
+ *  can't be mistaken for a sun at small sizes). */
 export function GearGlyph(props: GlyphProps) {
   return (
     <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="3.2" />
-      <path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M17.8 6.2l-1.7 1.7M7.9 16.1l-1.7 1.7M17.8 17.8l-1.7-1.7M7.9 7.9 6.2 6.2" />
+      <path d="M18.49 9.38 21.03 10.24v3.52l-2.54.86-.05.12 1.19 2.4-2.49 2.49-2.4-1.19-.12.05-.86 2.54h-3.52l-.86-2.54-.12-.05-2.4 1.19-2.49-2.49 1.19-2.4-.05-.12-2.54-.86v-3.52l2.54-.86.05-.12-1.19-2.4 2.49-2.49 2.4 1.19.12-.05.86-2.54h3.52l.86 2.54.12.05 2.4-1.19 2.49 2.49-1.19 2.4Z" />
+      <circle cx="12" cy="12" r="2.6" />
     </svg>
   );
 }
@@ -130,7 +132,7 @@ export const GLYPHS = {
   compass: CompassGlyph,
   beaker: BeakerGlyph,
   truss: TrussGlyph,
-  wave: WaveGlyph,
+  wave: BoltGlyph,
   leaf: LeafGlyph,
   "node-graph": NodeGraphGlyph,
   gear: GearGlyph,
