@@ -357,16 +357,33 @@ export function ReviewWizard({
 
 const MAX_LISTED_COURSES = 100;
 
-function loadStoredFilters(): CourseFilters | null {
+function readFilters(value: unknown): CourseFilters | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Partial<CourseFilters>;
+  return {
+    discipline: typeof v.discipline === "string" ? v.discipline : "",
+    year: typeof v.year === "number" ? v.year : null,
+    doubleDegree: typeof v.doubleDegree === "string" ? v.doubleDegree : "",
+  };
+}
+
+function sameFilters(a: CourseFilters, b: CourseFilters) {
+  return a.discipline === b.discipline && a.year === b.year && a.doubleDegree === b.doubleDegree;
+}
+
+/**
+ * The last filters this student used, unless their profile program changed
+ * since: a newly saved discipline or double degree should show up right away.
+ */
+function loadStoredFilters(profileDefaults: CourseFilters): CourseFilters | null {
   try {
     const raw = window.localStorage.getItem(COURSE_FILTERS_STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<CourseFilters>;
-    return {
-      discipline: typeof parsed.discipline === "string" ? parsed.discipline : "",
-      year: typeof parsed.year === "number" ? parsed.year : null,
-      doubleDegree: typeof parsed.doubleDegree === "string" ? parsed.doubleDegree : "",
-    };
+    const parsed = JSON.parse(raw) as { filters?: unknown; defaults?: unknown };
+    const filters = readFilters(parsed.filters);
+    const defaults = readFilters(parsed.defaults);
+    if (!filters || !defaults || !sameFilters(defaults, profileDefaults)) return null;
+    return filters;
   } catch {
     return null;
   }
@@ -425,16 +442,21 @@ function CourseStep({
   // reviewing a second course starts where the first one left off. Read after
   // mount only: localStorage doesn't exist on the server.
   useEffect(() => {
-    const stored = loadStoredFilters();
+    const stored = loadStoredFilters(defaultFilters);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored) setFilters(stored);
     setFiltersLoaded(true);
+    // Only on mount: the profile defaults come from the server and don't change while the page is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!filtersLoaded) return;
-    window.localStorage.setItem(COURSE_FILTERS_STORAGE_KEY, JSON.stringify(filters));
-  }, [filters, filtersLoaded]);
+    window.localStorage.setItem(
+      COURSE_FILTERS_STORAGE_KEY,
+      JSON.stringify({ filters, defaults: defaultFilters }),
+    );
+  }, [filters, filtersLoaded, defaultFilters]);
 
   const coreDisciplines = useMemo(
     () =>

@@ -9,6 +9,7 @@ import { DeleteReviewButton } from "@/components/me/delete-review-button";
 import { UnsaveCourseButton } from "@/components/me/unsave-course-button";
 import { ProfileForm } from "@/components/me/profile-form";
 import { SUGGESTION_QUEUE_THRESHOLD } from "@/lib/professor-suggestions";
+import { splitProgram } from "@/lib/profile";
 
 export const metadata: Metadata = { title: "My account" };
 
@@ -30,6 +31,8 @@ export default async function MePage() {
     }),
     prisma.discipline.findMany({ orderBy: { name: "asc" } }),
   ]);
+
+  const program = splitProgram(user, disciplines);
 
   // Moderators and admins get a link to the moderation queue here (the site
   // header stays session-free so pages can be prerendered). The count uses
@@ -83,8 +86,10 @@ export default async function MePage() {
       <section className="border-b border-border py-8">
         <h2 className="mb-4 text-lg font-semibold">Profile</h2>
         <ProfileForm
-          disciplines={disciplines}
-          currentDisciplineId={user.disciplineId}
+          disciplines={disciplines.filter((d) => !d.isCombinedDegree)}
+          doubleDegrees={disciplines.filter((d) => d.isCombinedDegree)}
+          currentDisciplineId={program.disciplineId}
+          currentDoubleDegreeId={program.doubleDegreeId}
           currentGradYear={user.gradYear}
         />
       </section>

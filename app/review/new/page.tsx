@@ -50,7 +50,10 @@ export default async function NewReviewPage({
     }),
     prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { discipline: { select: { slug: true, isCombinedDegree: true } } },
+      select: {
+        discipline: { select: { slug: true, isCombinedDegree: true } },
+        doubleDegree: { select: { slug: true } },
+      },
     }),
   ]);
 
@@ -73,13 +76,15 @@ export default async function NewReviewPage({
     ),
   }));
 
-  // Start the picker on the student's own program (from onboarding), so most
-  // people never have to touch the filters at all.
+  // Start the picker on the student's own program (discipline and double
+  // degree from their profile), so most people never touch the filters.
+  // Older profiles may have a double degree saved as the discipline itself.
   const ownDiscipline = user?.discipline;
   const defaultFilters = {
     discipline: ownDiscipline && !ownDiscipline.isCombinedDegree ? ownDiscipline.slug : "",
     year: null,
-    doubleDegree: ownDiscipline?.isCombinedDegree ? ownDiscipline.slug : "",
+    doubleDegree:
+      user?.doubleDegree?.slug ?? (ownDiscipline?.isCombinedDegree ? ownDiscipline.slug : ""),
   };
 
   const initialCourseId = courseCode

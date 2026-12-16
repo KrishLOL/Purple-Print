@@ -83,7 +83,9 @@ model Discipline {
 
   courses          Course[]
   professors       Professor[]
-  users            User[]
+  users            User[]            @relation("UserDiscipline")
+  // Students who list this as their double degree (only ever AISE/Biomedical).
+  doubleDegreeUsers User[]           @relation("UserDoubleDegree")
   progressionSlots ProgressionSlot[]
   // Slots where this discipline is the AISE/Biomedical overlay on top of
   // someone else's base progression (see ProgressionSlot.overlayDiscipline).
@@ -242,7 +244,11 @@ model User {
   emailVerified DateTime?
 
   disciplineId       String?
-  discipline         Discipline? @relation(fields: [disciplineId], references: [id])
+  discipline         Discipline? @relation("UserDiscipline", fields: [disciplineId], references: [id])
+  // Optional combined degree taken alongside `discipline` (AISE, Biomedical).
+  // Always a Discipline with isCombinedDegree = true; see lib/profile.ts.
+  doubleDegreeId     String?
+  doubleDegree       Discipline? @relation("UserDoubleDegree", fields: [doubleDegreeId], references: [id])
   gradYear           Int?
   hasOnboarded       Boolean     @default(false)
 
