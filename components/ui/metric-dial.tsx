@@ -61,9 +61,9 @@ export function MetricDial({
   });
 
   return (
-    <div className="flex flex-col items-center" style={{ width: size }}>
-      <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`${label}: ${value == null ? "not enough ratings" : `${Math.round(value)} percent`}`}>
-        <path d={trackPath} fill="none" stroke="var(--border)" strokeWidth={8} strokeLinecap="round" />
+    <div className="flex w-[30%] min-w-[92px] flex-col items-center" style={{ maxWidth: size }}>
+      <svg viewBox="0 0 120 120" className="h-auto w-full" role="img" aria-label={`${label}: ${value == null ? "not enough ratings" : `${Math.round(value)} percent`}`}>
+        <path d={trackPath} fill="none" stroke="var(--surface-raised)" strokeWidth={9} strokeLinecap="round" />
         {ticks.map((tick) => (
           <line
             key={tick.t}
@@ -71,7 +71,7 @@ export function MetricDial({
             y1={tick.inner.y}
             x2={tick.outer.x}
             y2={tick.outer.y}
-            stroke="var(--text-muted)"
+            stroke="var(--border-strong)"
             strokeWidth={1}
           />
         ))}
@@ -80,27 +80,30 @@ export function MetricDial({
             d={valuePath}
             fill="none"
             stroke={TONE_VARS[tone]}
-            strokeWidth={8}
+            strokeWidth={9}
             strokeLinecap="round"
+            style={{ filter: `drop-shadow(0 0 6px color-mix(in oklab, ${TONE_VARS[tone]} 45%, transparent))` }}
           />
         )}
         <text
           x={cx}
-          y={cy - 2}
+          y={cy + 7}
           textAnchor="middle"
-          className="font-num"
-          fontSize={22}
+          className="font-heading"
+          fontSize={26}
+          fontWeight={600}
+          letterSpacing={-0.5}
           fill="var(--text)"
         >
           {value == null ? "—" : Math.round(animated)}
+          {value != null && (
+            <tspan fontSize={13} fill="var(--text-muted)" dx={1}>
+              %
+            </tspan>
+          )}
         </text>
-        {value != null && (
-          <text x={cx} y={cy + 16} textAnchor="middle" className="font-num" fontSize={10} fill="var(--text-muted)">
-            %
-          </text>
-        )}
       </svg>
-      <p className="mt-1 text-xs uppercase tracking-wider text-text-muted">{label}</p>
+      <p className="mt-1 text-sm font-medium text-text">{label}</p>
       <p className="font-num text-[11px] text-text-muted">
         {sampleSize === 0 ? "no reviews" : `${sampleSize} review${sampleSize === 1 ? "" : "s"}`}
       </p>

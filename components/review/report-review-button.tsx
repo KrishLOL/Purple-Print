@@ -28,7 +28,7 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs text-text-muted underline underline-offset-4 hover:text-text"
+        className="inline-flex h-8 items-center rounded-full px-2.5 text-xs text-text-muted hover:bg-surface-hover hover:text-bad"
       >
         Report
       </button>
@@ -36,12 +36,12 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
   }
 
   return (
-    <div className="w-full border border-border bg-bg p-3 text-xs">
-      <p className="mb-2 uppercase tracking-wider text-text-muted">Report this review</p>
+    <div className="animate-fade-in mt-2 w-full rounded-xl border border-border bg-bg-elevated p-3 text-xs">
+      <p className="mb-2 font-medium text-text">Report this review</p>
       <select
         value={reason}
         onChange={(e) => setReason(e.target.value)}
-        className="mb-2 w-full border border-border bg-surface px-2 py-1 text-text focus:border-accent focus:outline-none"
+        className="mb-2 w-full border border-border bg-surface px-3 py-2 text-text focus:border-accent focus:outline-none"
       >
         {REASONS.map((r) => (
           <option key={r.value} value={r.value}>
@@ -54,7 +54,7 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
         onChange={(e) => setDetails(e.target.value)}
         placeholder="Optional details"
         rows={2}
-        className="mb-2 w-full border border-border bg-surface px-2 py-1 text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+        className="mb-2 w-full border border-border bg-surface px-3 py-2 text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
       />
       <div className="flex gap-2">
         <button
@@ -70,11 +70,11 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
               );
             })
           }
-          className="border border-accent bg-accent px-2 py-1 text-accent-contrast disabled:opacity-50"
+          className="btn btn-primary btn-sm"
         >
           {isPending ? "Submitting…" : "Submit report"}
         </button>
-        <button type="button" onClick={() => setOpen(false)} className="text-text-muted hover:text-text">
+        <button type="button" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm">
           Cancel
         </button>
       </div>

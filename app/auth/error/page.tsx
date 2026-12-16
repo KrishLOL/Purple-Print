@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LogoMark } from "@/components/brand/logo";
 
 export const metadata: Metadata = { title: "Sign-in error" };
 
@@ -21,12 +22,16 @@ export default async function AuthErrorPage({
   const message = MESSAGES[reason ?? error ?? ""] ?? "Something went wrong signing you in.";
 
   return (
-    <main className="mx-auto flex max-w-sm flex-1 flex-col justify-center px-4 py-16 text-center sm:px-8">
-      <h1 className="text-2xl font-semibold text-bad">Sign-in error</h1>
-      <p className="mt-2 text-sm text-text-muted">{message}</p>
-      <Link href="/auth/signin" className="mt-6 text-sm text-accent underline underline-offset-4">
-        Back to sign in
-      </Link>
+    <main className="animate-fade-up mx-auto flex max-w-md flex-1 flex-col justify-center px-4 py-16 text-center sm:px-8">
+      <div className="card relative overflow-hidden p-6 shadow-lg sm:p-8">
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
+        <LogoMark className="mx-auto mb-5 h-10 w-10" />
+        <h1 className="text-2xl font-semibold text-bad">Sign-in error</h1>
+        <p className="mt-2 text-sm text-text-muted">{message}</p>
+        <Link href="/auth/signin" className="btn btn-secondary mt-6">
+          Back to sign in
+        </Link>
+      </div>
     </main>
   );
 }

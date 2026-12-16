@@ -58,14 +58,14 @@ export default async function CoursePage({
   });
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="border-b border-border pb-6">
         <div className="flex items-start justify-between gap-3">
-          <p className="font-num text-sm uppercase tracking-[0.2em] text-text-muted">{course.code}</p>
+          <p className="eyebrow">{course.code}</p>
           {session?.user && <SaveCourseButton courseId={course.id} initiallySaved={alreadySaved} />}
         </div>
-        <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{course.title}</h1>
+        <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{course.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {course.discipline && (
             <DisciplineBadge
@@ -74,13 +74,13 @@ export default async function CoursePage({
               glyphKey={course.discipline.glyphKey}
             />
           )}
-          <span className="font-num border border-border px-2.5 py-1 text-xs uppercase tracking-wider text-text-muted">
+          <span className="chip font-num">
             Year {course.yearLevel}
           </span>
-          <span className="font-num border border-border px-2.5 py-1 text-xs uppercase tracking-wider text-text-muted">
+          <span className="chip font-num">
             {course.termsOffered.map((t) => TERM_LABELS[t] ?? t).join(" / ") || "Term TBD"}
           </span>
-          <span className="font-num border border-border px-2.5 py-1 text-xs uppercase tracking-wider text-text-muted">
+          <span className="chip font-num">
             {course.isCore ? "Core" : "Elective"}
           </span>
         </div>
@@ -93,7 +93,7 @@ export default async function CoursePage({
         )}
       </header>
 
-      <section className="flex flex-wrap justify-center gap-8 border-b border-border py-8">
+      <section className="card mt-8 flex justify-center gap-2 bg-gradient-to-b from-surface to-bg-elevated px-3 py-7 sm:gap-12 sm:px-4 sm:py-8">
         <MetricDial label="Useful" value={useful} sampleSize={course.reviewCount} tone="accent" />
         <MetricDial label="Easy" value={easy} sampleSize={course.reviewCount} tone="good" />
         <MetricDial label="Liked" value={liked} sampleSize={course.reviewCount} tone="warn" />
@@ -101,13 +101,13 @@ export default async function CoursePage({
 
       <section className="grid gap-6 border-b border-border py-8 sm:grid-cols-2">
         <div>
-          <h2 className="mb-3 text-xs uppercase tracking-wider text-text-muted">
+          <h2 className="mb-3 text-lg font-semibold">
             Workload (hrs/week)
           </h2>
           <BarHistogram buckets={workloadBuckets} />
         </div>
         <div>
-          <h2 className="mb-3 text-xs uppercase tracking-wider text-text-muted">
+          <h2 className="mb-3 text-lg font-semibold">
             Grade distribution
           </h2>
           <BarHistogram buckets={gradeBuckets} />
@@ -118,25 +118,25 @@ export default async function CoursePage({
       </section>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-3 text-xs uppercase tracking-wider text-text-muted">Prerequisites</h2>
+        <h2 className="mb-3 text-lg font-semibold">Prerequisites</h2>
         <div className="font-num flex flex-wrap items-center gap-2 text-sm text-text-muted">
-          <span className="border border-border px-2.5 py-1">{course.prerequisites || "None"}</span>
+          <span className="chip font-num text-sm">{course.prerequisites || "None"}</span>
         </div>
-        <h2 className="mt-4 mb-3 text-xs uppercase tracking-wider text-text-muted">Antirequisites</h2>
+        <h2 className="mt-4 mb-3 text-lg font-semibold">Antirequisites</h2>
         <div className="font-num flex flex-wrap items-center gap-2 text-sm text-text-muted">
-          <span className="border border-border px-2.5 py-1">{course.antirequisites || "None"}</span>
+          <span className="chip font-num text-sm">{course.antirequisites || "None"}</span>
         </div>
       </section>
 
       {professorCards.length > 0 && (
         <section className="border-b border-border py-8">
-          <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+          <h2 className="mb-4 text-lg font-semibold">
             Professors who teach this
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {professorCards.map((p) => (
               <Link key={p.slug} href={`/professor/${p.slug}`}>
-                <CornerCard className="h-full transition-colors hover:border-accent">
+                <CornerCard className="card-interactive h-full">
                   <p className="text-sm font-semibold">
                     {p.firstName} {p.lastName}
                   </p>
@@ -167,7 +167,7 @@ export default async function CoursePage({
       )}
 
       <section className="py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">Reviews</h2>
+        <h2 className="mb-4 text-lg font-semibold">Reviews</h2>
         <CourseReviewList
           reviews={reviewCards}
           professorOptions={[

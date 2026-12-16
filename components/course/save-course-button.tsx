@@ -24,9 +24,9 @@ export function SaveCourseButton({
           setSaved(result.saved);
         })
       }
-      className={`font-num border px-2.5 py-1 text-xs uppercase tracking-wider transition-colors disabled:opacity-50 ${
+      className={`inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
         saved
-          ? "border-accent bg-accent text-accent-contrast"
+          ? "border-accent bg-accent-soft text-accent"
           : "border-border text-text-muted hover:border-accent hover:text-text"
       }`}
     >

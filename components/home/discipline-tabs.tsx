@@ -20,7 +20,7 @@ export function DisciplineTabs({
 
   return (
     <div>
-      <div className="font-num mb-6 flex border border-border text-xs uppercase tracking-wider" role="tablist">
+      <div className="segmented mb-6 max-w-full overflow-x-auto" role="tablist" aria-label="Program type">
         {TABS.map((t) => {
           const active = tab === t.value;
           return (
@@ -30,9 +30,7 @@ export function DisciplineTabs({
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.value)}
-              className={`px-4 py-2 transition-colors ${
-                active ? "bg-accent text-accent-contrast" : "text-text-muted hover:text-text"
-              }`}
+              className="shrink-0 whitespace-nowrap"
             >
               {t.label}
             </button>
@@ -41,17 +39,17 @@ export function DisciplineTabs({
       </div>
 
       {tab === "core" && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {coreDisciplines.map((d) => (
-            <DisciplineCard key={d.slug} discipline={d} />
+        <div key="coreDisciplines" className="stagger grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {coreDisciplines.map((d, i) => (
+            <DisciplineCard key={d.slug} discipline={d} index={i} />
           ))}
         </div>
       )}
 
       {tab === "combined" && (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {combinedDegreeDisciplines.map((d) => (
-            <DisciplineCard key={d.slug} discipline={d} />
+        <div key="combinedDegreeDisciplines" className="stagger grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {combinedDegreeDisciplines.map((d, i) => (
+            <DisciplineCard key={d.slug} discipline={d} index={i} />
           ))}
         </div>
       )}

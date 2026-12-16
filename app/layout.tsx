@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { spaceGrotesk, inter, jetbrainsMono } from "@/lib/fonts";
-import { themeInitScript } from "@/components/theme-toggle";
+import { fontHeading, fontBody, fontMono } from "@/lib/fonts";
 import { Footer } from "@/components/footer";
 import { getSiteUrl } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
@@ -21,21 +19,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${fontHeading.variable} ${fontBody.variable} ${fontMono.variable} h-full antialiased`}
     >
-      <head>
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: themeInitScript }}
-        />
-      </head>
       <body className="flex min-h-full flex-col">
         <div className="blueprint-grid" aria-hidden />
         <div className="relative z-10 flex min-h-full flex-1 flex-col">
           <SiteHeader />
-          <div className="flex-1">{children}</div>
+          <div id="main" tabIndex={-1} className="flex-1 outline-none">{children}</div>
           <Footer />
         </div>
       </body>

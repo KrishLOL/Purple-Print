@@ -27,7 +27,7 @@ export function ProfileForm({
   return (
     <form action={submit} className="flex flex-wrap items-end gap-4">
       <div>
-        <label htmlFor="disciplineId" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+        <label htmlFor="disciplineId" className="mb-1.5 block text-xs font-medium text-text-muted">
           Discipline
         </label>
         <select
@@ -35,7 +35,7 @@ export function ProfileForm({
           name="disciplineId"
           defaultValue={currentDisciplineId ?? ""}
           onChange={() => setSaved(false)}
-          className="border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+          className="border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
         >
           <option value="">Prefer not to say</option>
           {disciplines.map((d) => (
@@ -46,7 +46,7 @@ export function ProfileForm({
         </select>
       </div>
       <div>
-        <label htmlFor="gradYear" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+        <label htmlFor="gradYear" className="mb-1.5 block text-xs font-medium text-text-muted">
           Grad year
         </label>
         <input
@@ -56,7 +56,7 @@ export function ProfileForm({
           defaultValue={currentGradYear ?? ""}
           onChange={() => setSaved(false)}
           placeholder="2027"
-          className="w-28 border border-border bg-surface px-3 py-2 text-sm text-text focus:border-accent focus:outline-none"
+          className="w-28 border border-border bg-surface px-3.5 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
         />
       </div>
       <Button type="submit" variant="secondary" disabled={isPending}>

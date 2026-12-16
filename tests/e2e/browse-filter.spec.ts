@@ -46,7 +46,7 @@ test.describe("browse filtering", () => {
 
   test("search box on the landing page navigates to /browse with the query", async ({ page }) => {
     await page.goto("/");
-    await page.getByPlaceholder("Search courses, professors, or topics").fill("programming");
+    await page.getByLabel("Search courses, professors, or topics").fill("programming");
     await page.getByRole("button", { name: "Search" }).click();
     await expect(page).toHaveURL(/\/browse\?q=programming/);
   });

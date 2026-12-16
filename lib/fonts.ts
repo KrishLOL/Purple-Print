@@ -1,19 +1,22 @@
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 
-export const spaceGrotesk = Space_Grotesk({
+// Display face for headings: a grotesque with a little personality at large
+// sizes, still tidy at 14px. Body and mono come from the same family (Geist)
+// so numbers in tables and running text share proportions.
+export const fontHeading = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-heading-face",
   display: "swap",
 });
 
-export const inter = Inter({
+export const fontBody = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body-face",
   display: "swap",
 });
 
-export const jetbrainsMono = JetBrains_Mono({
+export const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono-face",
   display: "swap",
 });

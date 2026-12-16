@@ -32,7 +32,7 @@ Independent student project, not affiliated with Western University.
 - **Yearly data refresh.** Every July, a job checks every course against the academic calendar
   and every professor against the department rosters, then opens a pull request with whatever
   changed. Merging it updates the live database.
-- **Details.** Dark and light themes, per-page Open Graph images, JSON-LD, sitemap, and Sentry
+- **Details.** A dark-only interface, per-page Open Graph images, JSON-LD, sitemap, and Sentry
   error monitoring.
 
 ## Screenshots
@@ -141,7 +141,7 @@ To run Postgres locally instead, `docker compose up -d` and set
 - The generated Prisma client is written to `app/generated/prisma`. It's gitignored, rebuilt on
   install, and shouldn't be edited by hand.
 - Design tokens are CSS custom properties in `app/globals.css`, mapped into Tailwind with
-  `@theme inline`. Dark is the default theme. Light is set with `data-theme="light"` on `<html>`.
+  `@theme inline`. The site is dark-only; there is no theme switch.
 
 ## License
 

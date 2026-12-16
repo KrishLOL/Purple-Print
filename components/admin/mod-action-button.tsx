@@ -31,7 +31,7 @@ export function ModActionButton({
         if (confirmMessage && !window.confirm(confirmMessage)) return;
         startTransition(action);
       }}
-      className={`font-num border px-2.5 py-1 text-xs uppercase tracking-wider transition-colors disabled:opacity-50 ${toneClass}`}
+      className={`inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${toneClass}`}
     >
       {isPending ? (pendingLabel ?? "Working…") : label}
     </button>

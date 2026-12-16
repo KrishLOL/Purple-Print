@@ -37,11 +37,11 @@ export default async function NewReviewPage({
     : null;
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-2xl px-4 py-10 sm:px-8 sm:py-14">
       <h1 className="mb-1 text-2xl font-semibold">Write a review</h1>
       <p className="mb-6 text-sm text-text-muted">
         Reviews are anonymous — critique the teaching, not the person. See the{" "}
-        <a href="/guidelines" className="text-accent underline underline-offset-4">
+        <a href="/guidelines" className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
           guidelines
         </a>
         .

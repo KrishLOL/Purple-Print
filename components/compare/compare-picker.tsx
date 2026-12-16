@@ -47,7 +47,7 @@ export function ComparePicker({ options }: { options: Option[] }) {
 
   return (
     <div>
-      <div className="mb-4 flex border border-border text-xs uppercase tracking-wider">
+      <div className="segmented mb-4 max-w-full overflow-x-auto">
         {(["courses", "professors"] as const).map((t) => (
           <button
             key={t}
@@ -57,9 +57,8 @@ export function ComparePicker({ options }: { options: Option[] }) {
               setDiscipline(ALL_DISCIPLINES);
               setQuery("");
             }}
-            className={`font-num px-4 py-2 ${
-              params.type === t ? "bg-accent text-accent-contrast" : "text-text-muted hover:text-text"
-            }`}
+            aria-pressed={params.type === t}
+            className="shrink-0 whitespace-nowrap"
           >
             {t === "courses" ? "Courses" : "Professors"}
           </button>
@@ -71,10 +70,15 @@ export function ComparePicker({ options }: { options: Option[] }) {
           {selected.map((s) => (
             <span
               key={s.id}
-              className="font-num flex items-center gap-2 border border-accent bg-accent px-3 py-1.5 text-xs text-accent-contrast"
+              className="animate-fade-in font-num flex items-center gap-1 rounded-full border border-accent/50 bg-accent-soft py-1 pl-3 pr-1 text-xs text-accent"
             >
               {s.label}
-              <button type="button" onClick={() => remove(s.id)} aria-label={`Remove ${s.label}`}>
+              <button
+                type="button"
+                onClick={() => remove(s.id)}
+                aria-label={`Remove ${s.label}`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-base leading-none hover:bg-accent hover:text-accent-contrast"
+              >
                 ×
               </button>
             </span>
@@ -94,13 +98,13 @@ export function ComparePicker({ options }: { options: Option[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={params.type === "courses" ? "Add a course to compare" : "Add a professor to compare"}
-              className="w-full border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
+              className="w-full border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-accent focus:outline-none"
             />
             {disciplines.length > 0 && (
               <select
                 value={discipline}
                 onChange={(e) => setDiscipline(e.target.value)}
-                className="font-num max-w-[45%] shrink-0 border border-border bg-surface px-2 py-2 text-xs uppercase tracking-wider text-text focus:border-accent focus:outline-none"
+                className="max-w-[45%] shrink-0 border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-accent focus:outline-none"
                 aria-label="Filter by discipline"
               >
                 <option value={ALL_DISCIPLINES}>All disciplines</option>
@@ -112,15 +116,18 @@ export function ComparePicker({ options }: { options: Option[] }) {
               </select>
             )}
           </div>
-          <div className="max-h-56 space-y-1 overflow-y-auto">
+          <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
             {filtered.map((o) => (
               <button
                 key={o.id}
                 type="button"
                 onClick={() => add(o.id)}
-                className="font-num flex w-full items-center justify-between border border-border px-3 py-2 text-left text-sm hover:border-accent"
+                className="group font-num flex w-full items-center justify-between gap-2 rounded-xl border border-border px-3.5 py-2.5 text-left text-sm transition-colors hover:border-accent hover:bg-surface-hover"
               >
-                <span>{o.label}</span>
+                <span className="flex items-center gap-2">
+                  <span aria-hidden className="text-text-muted transition-colors group-hover:text-accent">+</span>
+                  {o.label}
+                </span>
                 {o.sublabel && <span className="truncate pl-3 text-xs text-text-muted">{o.sublabel}</span>}
               </button>
             ))}

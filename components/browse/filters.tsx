@@ -41,9 +41,9 @@ function useDebounced<T extends (...args: never[]) => void>(fn: T, delayMs: numb
 }
 
 function chipClass(active: boolean) {
-  return `font-num flex items-center gap-1.5 border px-3 py-1.5 text-xs uppercase tracking-wider transition-colors ${
+  return `flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-left text-[13px] font-medium transition-all active:scale-[0.97] ${
     active
-      ? "border-accent bg-accent text-accent-contrast"
+      ? "border-accent bg-accent-soft text-accent"
       : "border-border text-text-muted hover:border-accent hover:text-text"
   }`;
 }
@@ -105,9 +105,9 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
     (params.minReviews > 0 ? 1 : 0);
 
   return (
-    <div className="space-y-5 border border-border bg-surface p-4">
+    <div className="space-y-5 card p-4">
       <div>
-        <label htmlFor="browse-search" className="mb-1.5 block text-xs uppercase tracking-wider text-text-muted">
+        <label htmlFor="browse-search" className="mb-1.5 block text-xs font-medium text-text-muted">
           Search
         </label>
         <input
@@ -132,7 +132,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
         onClick={() => setFiltersOpen((open) => !open)}
         aria-expanded={filtersOpen}
         aria-controls="browse-filter-panel"
-        className="font-num flex w-full items-center justify-between border border-border px-3 py-2 text-xs uppercase tracking-wider text-text-muted transition-colors hover:border-accent hover:text-text lg:hidden"
+        className="flex min-h-11 w-full items-center justify-between rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-text transition-colors hover:border-accent lg:hidden"
       >
         <span>
           Filters{activeFilterCount > 0 ? ` (${activeFilterCount} active)` : ""}
@@ -142,7 +142,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
 
       <div id="browse-filter-panel" className={`${filtersOpen ? "block" : "hidden"} space-y-5 lg:block`}>
       <div>
-        <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Discipline</p>
+        <p className="mb-1.5 text-xs font-medium text-text-muted">Discipline</p>
         <div className="flex flex-wrap gap-2">
           {disciplines.map((d) => {
             const active = params.discipline.includes(d.slug);
@@ -166,7 +166,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
       {params.tab === "courses" && (
         <>
           <div>
-            <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Year level</p>
+            <p className="mb-1.5 text-xs font-medium text-text-muted">Year level</p>
             <div className="flex flex-wrap gap-2">
               {YEAR_LEVELS.map((year) => (
                 <button
@@ -183,7 +183,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Term offered</p>
+            <p className="mb-1.5 text-xs font-medium text-text-muted">Term offered</p>
             <div className="flex flex-wrap gap-2">
               {TERMS.map((term) => (
                 <button
@@ -200,7 +200,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs uppercase tracking-wider text-text-muted">Course type</p>
+            <p className="mb-1.5 text-xs font-medium text-text-muted">Course type</p>
             <div className="flex flex-wrap gap-2">
               {COURSE_TYPES.map((type) => (
                 <button
@@ -219,7 +219,7 @@ export function BrowseFilters({ disciplines }: { disciplines: DisciplineOption[]
       )}
 
       <div>
-        <label htmlFor="min-reviews" className="mb-1.5 flex items-baseline justify-between text-xs uppercase tracking-wider text-text-muted">
+        <label htmlFor="min-reviews" className="mb-1.5 flex items-baseline justify-between text-xs font-medium text-text-muted">
           <span>Minimum reviews</span>
           <span className="font-num text-text">{minReviewsValue}</span>
         </label>

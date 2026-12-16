@@ -35,7 +35,7 @@ function SortHeader({
       role="columnheader"
       aria-sort={active ? (params.dir === "asc" ? "ascending" : "descending") : "none"}
       onClick={() => updateParams({ sort: sortKey, dir: nextDir })}
-      className={`font-num flex items-center gap-1 px-3 py-2 text-left text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-text ${
+      className={`font-num flex items-center gap-1 px-3 py-2 text-left text-xs font-medium text-text-muted transition-colors hover:text-text ${
         active ? "text-text" : ""
       } ${className}`}
     >
@@ -62,7 +62,10 @@ function CourseRowCells({ row }: { row: CourseRow }) {
         {row.code}
       </div>
       <div role="cell" className="truncate px-3 py-3 text-sm">
-        <Link href={`/course/${encodeURIComponent(row.code)}`} className="hover:text-accent">
+        <Link
+          href={`/course/${encodeURIComponent(row.code)}`}
+          className="font-medium after:absolute after:inset-0 after:content-[''] group-hover/row:text-accent"
+        >
           {row.title}
         </Link>
       </div>
@@ -71,7 +74,7 @@ function CourseRowCells({ row }: { row: CourseRow }) {
       <div role="cell" className="font-num px-3 py-3 text-sm">{pct(row.useful)}</div>
       <div role="cell" className="font-num px-3 py-3 text-sm">{pct(row.easy)}</div>
       <div role="cell" className="font-num px-3 py-3 text-sm">{pct(row.liked)}</div>
-      <div role="cell" className="font-num px-3 py-3 text-sm text-text-muted">
+      <div role="cell" className="font-num whitespace-nowrap px-3 py-3 text-sm text-text-muted">
         {row.workload > 0 ? `${row.workload.toFixed(1)} hrs` : "—"}
       </div>
     </>
@@ -82,7 +85,7 @@ function CourseCard({ row }: { row: CourseRow }) {
   return (
     <Link
       href={`/course/${encodeURIComponent(row.code)}`}
-      className="block border border-border bg-surface p-4"
+      className="card card-interactive block p-4"
     >
       <div className="flex items-center gap-1.5">
         {row.disciplineGlyph && (
@@ -92,7 +95,7 @@ function CourseCard({ row }: { row: CourseRow }) {
             style={{ color: row.disciplineColor ?? undefined }}
           />
         )}
-        <span className="font-num text-xs uppercase tracking-wider text-text-muted">
+        <span className="font-num text-xs font-medium text-text-muted">
           {row.code} · Year {row.yearLevel}
         </span>
       </div>
@@ -111,7 +114,10 @@ function ProfessorRowCells({ row }: { row: ProfessorRow }) {
   return (
     <>
       <div role="cell" className="px-3 py-3 text-sm">
-        <Link href={`/professor/${row.slug}`} className="hover:text-accent">
+        <Link
+          href={`/professor/${row.slug}`}
+          className="font-medium after:absolute after:inset-0 after:content-[''] group-hover/row:text-accent"
+        >
           {row.lastName}, {row.firstName}
         </Link>
       </div>
@@ -135,7 +141,7 @@ function ProfessorRowCells({ row }: { row: ProfessorRow }) {
 
 function ProfessorCard({ row }: { row: ProfessorRow }) {
   return (
-    <Link href={`/professor/${row.slug}`} className="block border border-border bg-surface p-4">
+    <Link href={`/professor/${row.slug}`} className="card card-interactive block p-4">
       <div className="flex items-center gap-1.5">
         {row.disciplineGlyph && (
           <DisciplineGlyph
@@ -144,7 +150,7 @@ function ProfessorCard({ row }: { row: ProfessorRow }) {
             style={{ color: row.disciplineColor ?? undefined }}
           />
         )}
-        <span className="text-xs uppercase tracking-wider text-text-muted">
+        <span className="text-xs font-medium text-text-muted">
           {row.disciplineName ?? "—"}
         </span>
       </div>
@@ -209,23 +215,26 @@ export function BrowseResults({
       </p>
 
       {count === 0 ? (
-        <div className="border border-border bg-surface p-8 text-center text-sm text-text-muted">
+        <div className="card p-8 text-center text-sm text-text-muted">
           No {noun}s match these filters.
         </div>
       ) : (
-        <div ref={scrollRef} className={virtualize ? "max-h-[70vh] overflow-y-auto" : ""}>
+        <div
+          ref={scrollRef}
+          className={`sm:overflow-hidden sm:rounded-2xl sm:border sm:border-border sm:bg-surface sm:shadow-sm ${virtualize ? "max-h-[70vh] overflow-y-auto sm:overflow-y-auto" : ""}`}
+        >
           {/* Desktop grid-table */}
           <div className="hidden sm:block" role="table" aria-label={`${noun} results`}>
             <div
               role="row"
-              className="sticky top-0 z-10 grid border border-border bg-surface"
+              className="sticky top-0 z-10 grid border-b border-border bg-surface-raised/90 backdrop-blur"
               style={{ gridTemplateColumns: grid }}
             >
               {isCourses ? (
                 <>
                   <SortHeader sortKey="code" label="Code" />
                   <SortHeader sortKey="title" label="Title" />
-                  <div role="columnheader" className="px-3 py-2 text-xs uppercase tracking-wider text-text-muted">Yr</div>
+                  <div role="columnheader" className="px-3 py-2 text-xs font-medium text-text-muted">Yr</div>
                   <SortHeader sortKey="reviewCount" label="Revs" />
                   <SortHeader sortKey="useful" label="Useful" />
                   <SortHeader sortKey="easy" label="Easy" />
@@ -235,7 +244,7 @@ export function BrowseResults({
               ) : (
                 <>
                   <SortHeader sortKey="lastName" label="Name" />
-                  <div role="columnheader" className="px-3 py-2 text-xs uppercase tracking-wider text-text-muted">Discipline</div>
+                  <div role="columnheader" className="px-3 py-2 text-xs font-medium text-text-muted">Discipline</div>
                   <SortHeader sortKey="reviewCount" label="Revs" />
                   <SortHeader sortKey="clarity" label="Clarity" />
                   <SortHeader sortKey="helpfulness" label="Helpful" />
@@ -250,7 +259,7 @@ export function BrowseResults({
                   <div
                     key={item.key}
                     role="row"
-                    className="absolute inset-x-0 grid border-x border-b border-border odd:bg-surface even:bg-bg"
+                    className="group/row absolute inset-x-0 grid items-center border-b border-border/60 transition-colors hover:bg-surface-hover"
                     style={{ gridTemplateColumns: grid, height: item.size, transform: `translateY(${item.start}px)` }}
                   >
                     {isCourses ? (
@@ -267,7 +276,7 @@ export function BrowseResults({
                     <div
                       key={row.id}
                       role="row"
-                      className="grid border-x border-b border-border odd:bg-surface even:bg-bg"
+                      className="group/row relative grid items-center border-b border-border/60 transition-colors last:border-b-0 hover:bg-surface-hover"
                       style={{ gridTemplateColumns: grid }}
                     >
                       <CourseRowCells row={row} />
@@ -277,7 +286,7 @@ export function BrowseResults({
                     <div
                       key={row.id}
                       role="row"
-                      className="grid border-x border-b border-border odd:bg-surface even:bg-bg"
+                      className="group/row relative grid items-center border-b border-border/60 transition-colors last:border-b-0 hover:bg-surface-hover"
                       style={{ gridTemplateColumns: grid }}
                     >
                       <ProfessorRowCells row={row} />

@@ -47,7 +47,7 @@ export default async function MePage() {
     : 0;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
+    <main className="animate-fade-up mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold">My account</h1>
@@ -57,11 +57,11 @@ export default async function MePage() {
           {canModerate && (
             <Link
               href="/admin/moderation"
-              className="font-num inline-flex items-center gap-2 border border-accent px-4 py-2 text-xs uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-accent-contrast"
+              className="btn btn-secondary btn-sm"
             >
               Moderation
               {queueCount > 0 && (
-                <span className="bg-accent px-1.5 text-accent-contrast" aria-label={`${queueCount} waiting`}>
+                <span className="rounded-full bg-accent px-1.5 text-xs text-accent-contrast" aria-label={`${queueCount} waiting`}>
                   {queueCount}
                 </span>
               )}
@@ -81,7 +81,7 @@ export default async function MePage() {
       </header>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">Profile</h2>
+        <h2 className="mb-4 text-lg font-semibold">Profile</h2>
         <ProfileForm
           disciplines={disciplines}
           currentDisciplineId={user.disciplineId}
@@ -90,7 +90,7 @@ export default async function MePage() {
       </section>
 
       <section className="border-b border-border py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Saved courses ({savedCourses.length})
         </h2>
         {savedCourses.length === 0 ? (
@@ -98,7 +98,7 @@ export default async function MePage() {
         ) : (
           <ul className="space-y-2">
             {savedCourses.map((s) => (
-              <li key={s.id} className="flex items-center justify-between border border-border bg-surface px-3 py-2">
+              <li key={s.id} className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3">
                 <Link
                   href={`/course/${encodeURIComponent(s.course.code)}`}
                   className="font-num text-sm hover:text-accent"
@@ -113,7 +113,7 @@ export default async function MePage() {
       </section>
 
       <section className="py-8">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-text-muted">
+        <h2 className="mb-4 text-lg font-semibold">
           Your reviews ({reviews.length})
         </h2>
         {reviews.length === 0 ? (
@@ -123,7 +123,7 @@ export default async function MePage() {
             {reviews.map((r) => {
               const editable = isWithinEditWindow(r.createdAt);
               return (
-                <div key={r.id} className="border border-border bg-surface p-4">
+                <div key={r.id} className="card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <Link
@@ -140,7 +140,7 @@ export default async function MePage() {
                       {editable && (
                         <Link
                           href={`/me/reviews/${r.id}/edit`}
-                          className="text-xs text-accent underline underline-offset-4"
+                          className="text-xs text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                         >
                           Edit
                         </Link>

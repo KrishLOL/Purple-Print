@@ -78,19 +78,19 @@ export default async function PlanPage({ searchParams }: PageProps<"/plan">) {
   });
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
-      <h1 className="mb-1 text-2xl font-semibold">Degree Roadmap</h1>
-      <p className="mb-6 max-w-2xl text-sm text-text-muted">
+    <main className="animate-fade-up mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14">
+      <h1 className="mb-2 text-3xl font-semibold sm:text-4xl">Degree Roadmap</h1>
+      <p className="mb-8 max-w-2xl text-[0.95rem] leading-relaxed text-text-muted">
         Your discipline&rsquo;s courses laid out term by term, following Western&rsquo;s official
         progression sequence — including where the elective slots are, not just the fixed
         requirements. Year 1 is the same for every discipline; see it on the{" "}
-        <Link href="/browse?discipline=first-year" className="text-accent underline underline-offset-4">
+        <Link href="/browse?discipline=first-year" className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
           First Year course list
         </Link>
         . For how these courses depend on each other rather than when you take them, see{" "}
         <Link
           href={`/paths?discipline=${selectedSlug}`}
-          className="text-accent underline underline-offset-4"
+          className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
         >
           Prerequisite Paths
         </Link>

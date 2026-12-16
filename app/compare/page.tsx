@@ -39,9 +39,9 @@ export default async function ComparePage({ searchParams }: PageProps<"/compare"
   const professors = params.type === "professors" ? await getCompareProfessors(params.ids) : [];
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-      <h1 className="mb-1 text-2xl font-semibold">Compare</h1>
-      <p className="mb-6 text-sm text-text-muted">
+    <main className="animate-fade-up mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
+      <h1 className="mb-2 text-3xl font-semibold sm:text-4xl">Compare</h1>
+      <p className="mb-8 max-w-2xl text-[0.95rem] leading-relaxed text-text-muted">
         Pick {MIN_COMPARE_ITEMS}-4 {params.type} to line up side by side.
       </p>
 
@@ -51,7 +51,7 @@ export default async function ComparePage({ searchParams }: PageProps<"/compare"
 
       <div className="mt-8">
         {params.ids.length < MIN_COMPARE_ITEMS ? (
-          <p className="border border-border bg-surface p-6 text-center text-sm text-text-muted">
+          <p className="card p-6 text-center text-sm text-text-muted">
             Pick at least {MIN_COMPARE_ITEMS} {params.type} to see a comparison.
           </p>
         ) : params.type === "courses" ? (

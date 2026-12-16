@@ -39,25 +39,25 @@ function List({ items, tone }: { items: string[]; tone: "good" | "bad" }) {
 
 export default function GuidelinesPage() {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-8">
-      <h1 className="text-2xl font-semibold sm:text-3xl">Review guidelines</h1>
+    <main className="animate-fade-up mx-auto max-w-2xl px-4 py-10 sm:px-8 sm:py-14">
+      <h1 className="text-3xl font-semibold sm:text-4xl">Review guidelines</h1>
       <p className="mt-2 text-sm text-text-muted">
         Reviews here are anonymous and public. That&rsquo;s useful for honest feedback, and it&rsquo;s
         also why the line is simple: critique the teaching, not the person.
       </p>
 
       <section className="mt-8 border-t border-border pt-6">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-good">Write this</h2>
+        <h2 className="mb-4 text-lg font-semibold text-good">Write this</h2>
         <List items={DOS} tone="good" />
       </section>
 
       <section className="mt-8 border-t border-border pt-6">
-        <h2 className="mb-4 text-xs uppercase tracking-wider text-bad">Not this</h2>
+        <h2 className="mb-4 text-lg font-semibold text-bad">Not this</h2>
         <List items={DONTS} tone="bad" />
       </section>
 
       <section className="mt-8 border-t border-border pt-6 text-sm text-text-muted">
-        <h2 className="mb-3 text-xs uppercase tracking-wider text-text-muted">How moderation works</h2>
+        <h2 className="mb-3 text-lg font-semibold">How moderation works</h2>
         <p>
           New reviews are automatically screened before publishing. Reviews naming a professor
           alongside a serious allegation, or matching a profanity/slur filter, are held for a
